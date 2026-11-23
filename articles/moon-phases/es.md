@@ -5,7 +5,7 @@ title: Por qué la Luna tiene fases
 seoTitle: Las fases de la Luna explicadas: por qué cambia de forma y cuánto dura un mes lunar
 description: Por qué la Luna se ve como un creciente, una mitad o un disco completo, en qué se diferencia el mes sinódico del mes sidéreo y por qué un mes lunar real puede ser 13 horas más corto o más largo que otro.
 author: Sergei Martynov
-updated: 2026-11-16
+updated: 2026-11-23
 cover: cover.webp
 coverAlt: Las fases de la Luna, de creciente a llena y a menguante, representadas por Moonplan a partir de datos de la cámara del LRO
 figures:
@@ -18,10 +18,12 @@ figures:
 sources:
   - NASA NSSDCA, Moon Fact Sheet (actualizado el 11 de enero de 2024): https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
   - Astronomy Engine, Don Cross, licencia MIT: https://github.com/cosinekitty/astronomy
-  - Cálculos de Moonplan con Astronomy Engine: duración de 1.236 meses lunares de 2000 a 2099, momentos de las fases en 2027, salidas de la Luna en Madrid (40,4168° N, 3,7038° O) durante 2027
+  - Cálculos de Moonplan con Astronomy Engine: duración de 1.236 meses lunares de 2000 a 2099, momentos de las fases en 2027, salidas de la Luna en Madrid (40,4168° N, 3,7038° O) durante 2027, intervalos entre las fases principales de 2000 a 2099
 ---
 
 La Luna no tiene luz propia. Lo que vemos es luz del Sol que rebota en su superficie, y el Sol ilumina siempre justo la mitad del globo lunar. Lo único que cambia es cuánto de esa mitad iluminada queda de cara a nosotros. Eso es una fase, nada más.
+
+En resumen: un ciclo completo de fases, de una luna nueva a la siguiente, dura de media 29,53 días. Las cuatro fases principales (luna nueva, cuarto creciente, luna llena y cuarto menguante) se suceden más o menos cada 7,4 días, aunque el intervalo real va de 6,6 a 8,2 días.
 
 ## Cómo se ve desde fuera
 

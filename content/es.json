@@ -97,7 +97,7 @@
     "h1": "La Luna hoy",
     "seoTitle": "Fase de la Luna hoy: iluminación, edad y distancia | Moonplan",
     "description": "Fase lunar de hoy: iluminación, edad, distancia, libración, próximas cuatro fases principales, perigeo, apogeo y próximo eclipse lunar. Se actualiza cada día.",
-    "lead": "La Luna tal como se ve ahora mismo: fase, parte iluminada y distancia. Todos los números se calculan en su navegador con el reloj de su dispositivo.",
+    "lead": "¿En qué fase está la Luna hoy? Aquí la ve tal como está ahora mismo: fase, parte iluminada, edad y distancia. Todos los números se calculan en su navegador con el reloj de su dispositivo.",
     "noscript": "Active JavaScript para ver la Luna de hoy y sus números. Las secciones de abajo explican qué significa cada valor.",
     "error": "No se pudieron calcular los datos lunares. Inténtelo de nuevo más tarde.",
     "tz": "Zona horaria: {tz}",

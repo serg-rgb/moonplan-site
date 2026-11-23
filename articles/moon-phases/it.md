@@ -5,7 +5,7 @@ title: Perché la Luna ha le fasi
 seoTitle: Le fasi lunari spiegate: perché la Luna cambia forma e quanto dura un mese lunare
 description: Perché la Luna appare come una falce, una metà o un disco intero, in che cosa il mese sinodico differisce da quello siderale e perché un mese lunare reale può essere più breve o più lungo di un altro fino a 13 ore.
 author: Sergei Martynov
-updated: 2026-11-16
+updated: 2026-11-23
 cover: cover.webp
 coverAlt: Le fasi della Luna dalla falce crescente alla Luna piena fino alla falce calante, ricostruite da Moonplan con i dati della camera di LRO
 figures:
@@ -18,10 +18,12 @@ figures:
 sources:
   - NASA NSSDCA, Moon Fact Sheet (aggiornato l'11 gennaio 2024): https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
   - Astronomy Engine, Don Cross, licenza MIT: https://github.com/cosinekitty/astronomy
-  - Calcoli di Moonplan con Astronomy Engine: durata di 1.236 mesi lunari dal 2000 al 2099, istanti delle fasi nel 2027, sorgere della Luna a Roma (41,9028° N, 12,4964° E) nel 2027
+  - Calcoli di Moonplan con Astronomy Engine: durata di 1.236 mesi lunari dal 2000 al 2099, istanti delle fasi nel 2027, sorgere della Luna a Roma (41,9028° N, 12,4964° E) nel 2027, intervalli tra le fasi principali dal 2000 al 2099
 ---
 
 La Luna non ha luce propria. Quello che vediamo è la luce del Sole riflessa dalla sua superficie, e il Sole illumina sempre esattamente metà del globo lunare. L'unica cosa che cambia è quanta parte di quella metà illuminata è rivolta verso di noi. Una fase è questo, e nient'altro.
+
+In breve: un ciclo completo di fasi, da una luna nuova alla successiva, dura in media 29,53 giorni. Le quattro fasi principali (luna nuova, primo quarto, luna piena, ultimo quarto) si susseguono circa ogni 7,4 giorni, ma l'intervallo reale va da 6,6 a 8,2 giorni.
 
 ## Come appare dall'esterno
 

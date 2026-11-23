@@ -49,3 +49,4 @@ first 2027-12-06 05:23
 full 2027-12-13 16:09
 last 2027-12-20 09:11
 new 2027-12-27 20:13
+principal phase intervals 2000-2099 (Astronomy Engine SearchMoonQuarter/NextMoonQuarter): n=4946 mean=7.383 d min=6.583 d (first->full from 2083-06-23 02:52 UTC) max=8.236 d (last->new from 2097-01-05 09:20 UTC); check vs app Meeus series 2026-2029: 109 phases, max diff 73 s

@@ -5,7 +5,7 @@ title: Pourquoi la Lune a des phases
 seoTitle: Les phases de la Lune expliquées : pourquoi la Lune change de forme et combien dure un mois lunaire
 description: Pourquoi la Lune apparaît en croissant, en demi-disque ou en disque complet, en quoi le mois synodique diffère du mois sidéral, et pourquoi un mois lunaire réel peut être plus court ou plus long de 13 heures qu'un autre.
 author: Sergei Martynov
-updated: 2026-11-16
+updated: 2026-11-23
 cover: cover.webp
 coverAlt: Les phases de la Lune, du premier croissant à la pleine Lune puis au dernier croissant, rendues par Moonplan à partir des données de la caméra de LRO
 figures:
@@ -18,10 +18,12 @@ figures:
 sources:
   - NASA NSSDCA, Moon Fact Sheet (mis à jour le 11 janvier 2024) : https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
   - Astronomy Engine, Don Cross, licence MIT : https://github.com/cosinekitty/astronomy
-  - Calculs de Moonplan avec Astronomy Engine : durées de 1 236 mois lunaires de 2000 à 2099, instants des phases en 2027, levers de Lune à Paris (48,8566° N, 2,3522° E) en 2027
+  - Calculs de Moonplan avec Astronomy Engine : durées de 1 236 mois lunaires de 2000 à 2099, instants des phases en 2027, levers de Lune à Paris (48,8566° N, 2,3522° E) en 2027, écarts entre les phases principales de 2000 à 2099
 ---
 
 La Lune n'a pas de lumière propre. Ce que nous voyons, c'est la lumière du Soleil renvoyée par sa surface, et le Soleil éclaire toujours exactement la moitié du globe lunaire. Seule change la part de cette moitié éclairée qui est tournée vers nous. Une phase n'est rien d'autre.
+
+En bref : un cycle complet de phases, d'une nouvelle lune à la suivante, dure en moyenne 29,53 jours. Les quatre phases principales (nouvelle lune, premier quartier, pleine lune, dernier quartier) se succèdent environ tous les 7,4 jours, mais l'écart réel varie de 6,6 à 8,2 jours.
 
 ## À quoi cela ressemble vu de l'extérieur
 

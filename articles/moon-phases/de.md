@@ -5,7 +5,7 @@ title: Warum der Mond Phasen hat
 seoTitle: Mondphasen erklärt: Warum der Mond seine Gestalt wechselt und wie lang ein Mondmonat ist
 description: Warum der Mond als Sichel, als Halbkreis und als volle Scheibe erscheint, worin sich der synodische vom siderischen Monat unterscheidet und warum ein echter Mondmonat um 13 Stunden kürzer oder länger sein kann als ein anderer.
 author: Sergei Martynov
-updated: 2026-11-16
+updated: 2026-11-23
 cover: cover.webp
 coverAlt: Die Mondphasen von der zunehmenden Sichel über den Vollmond bis zur abnehmenden Sichel, von Moonplan aus Daten der LRO-Kamera berechnet
 figures:
@@ -18,10 +18,12 @@ figures:
 sources:
   - NASA NSSDCA, Moon Fact Sheet (Stand 11. Januar 2024): https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
   - Astronomy Engine, Don Cross, MIT-Lizenz: https://github.com/cosinekitty/astronomy
-  - Berechnungen von Moonplan mit Astronomy Engine: Längen von 1.236 Mondmonaten 2000–2099, Phasenzeiten für 2027, Mondaufgänge in Berlin (52,5200° N, 13,4050° O) für 2027
+  - Berechnungen von Moonplan mit Astronomy Engine: Längen von 1.236 Mondmonaten 2000–2099, Phasenzeiten für 2027, Mondaufgänge in Berlin (52,5200° N, 13,4050° O) für 2027, Abstände zwischen den Hauptphasen 2000–2099
 ---
 
 Der Mond leuchtet nicht selbst. Wir sehen Sonnenlicht, das seine Oberfläche zurückwirft, und die Sonne beleuchtet stets genau die Hälfte der Mondkugel. Es ändert sich nur, wie viel von dieser beleuchteten Hälfte uns zugewandt ist. Mehr ist eine Mondphase nicht.
+
+Kurz gesagt: Ein voller Phasenzyklus, von Neumond zu Neumond, dauert im Mittel 29,53 Tage. Die vier Hauptphasen (Neumond, erstes Viertel, Vollmond, letztes Viertel) folgen etwa alle 7,4 Tage aufeinander, der tatsächliche Abstand liegt aber zwischen 6,6 und 8,2 Tagen.
 
 ## Wie es von außen aussieht
 

@@ -5,7 +5,7 @@ title: Por que a Lua tem fases
 seoTitle: As fases da Lua explicadas: por que a Lua muda de forma e quanto dura um mês lunar
 description: Por que a Lua aparece como um crescente, uma metade ou um disco inteiro, em que o mês sinódico difere do mês sideral e por que um mês lunar real pode ser até 13 horas mais curto ou mais longo que outro.
 author: Sergei Martynov
-updated: 2026-11-16
+updated: 2026-11-23
 cover: cover.webp
 coverAlt: As fases da Lua do crescente à cheia e ao minguante, desenhadas pelo Moonplan a partir de dados da câmera do LRO
 figures:
@@ -18,10 +18,12 @@ figures:
 sources:
   - NASA NSSDCA, Moon Fact Sheet (atualizado em 11 de janeiro de 2024): https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
   - Astronomy Engine, Don Cross, licença MIT: https://github.com/cosinekitty/astronomy
-  - Cálculos do Moonplan com o Astronomy Engine: duração de 1.236 meses lunares de 2000 a 2099, instantes das fases em 2027, nasceres da Lua em São Paulo (23,5505° S, 46,6333° O) em 2027
+  - Cálculos do Moonplan com o Astronomy Engine: duração de 1.236 meses lunares de 2000 a 2099, instantes das fases em 2027, nasceres da Lua em São Paulo (23,5505° S, 46,6333° O) em 2027, intervalos entre as fases principais de 2000 a 2099
 ---
 
 A Lua não tem luz própria. O que vemos é a luz do Sol refletida em sua superfície, e o Sol sempre ilumina exatamente metade do globo lunar. A única coisa que muda é quanto dessa metade iluminada está voltado para nós. Uma fase é só isso.
+
+Em resumo: um ciclo completo de fases, de uma lua nova à seguinte, dura em média 29,53 dias. As quatro fases principais (lua nova, quarto crescente, lua cheia e quarto minguante) se sucedem a cada 7,4 dias, mais ou menos, mas o intervalo real vai de 6,6 a 8,2 dias.
 
 ## Como é visto de fora
 

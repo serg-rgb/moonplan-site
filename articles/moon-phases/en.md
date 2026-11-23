@@ -5,7 +5,7 @@ title: Why the Moon has phases
 seoTitle: Moon phases explained: why the Moon changes shape and how long a lunar month lasts
 description: Why the Moon shows a crescent, a half and a full disc, how the synodic month differs from the sidereal month, and why a real lunar month can be 13 hours shorter or longer than another.
 author: Sergei Martynov
-updated: 2026-11-16
+updated: 2026-11-23
 cover: cover.webp
 coverAlt: The phases of the Moon from waxing crescent through full Moon to waning crescent, rendered by Moonplan from LRO camera data
 figures:
@@ -18,10 +18,12 @@ figures:
 sources:
   - NASA NSSDCA, Moon Fact Sheet (updated 11 January 2024): https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
   - Astronomy Engine, Don Cross, MIT licence: https://github.com/cosinekitty/astronomy
-  - Moonplan calculations with Astronomy Engine: lengths of 1,236 lunar months 2000–2099, phase times for 2027, moonrises in London (51.5072° N, 0.1276° W) for 2027
+  - Moonplan calculations with Astronomy Engine: lengths of 1,236 lunar months 2000–2099, phase times for 2027, moonrises in London (51.5072° N, 0.1276° W) for 2027, intervals between principal phases 2000–2099
 ---
 
 The Moon has no light of its own. What we see is sunlight bouncing off its surface, and the Sun always lights exactly half of the lunar globe. The only thing that changes is how much of that lit half faces us. That is all a phase is.
+
+In short: a full cycle of phases, from one new Moon to the next, takes 29.53 days on average. The four main phases (new Moon, first quarter, full Moon, last quarter) follow each other about every 7.4 days, but a real gap can be anywhere from 6.6 to 8.2 days.
 
 ## What it looks like from outside
 
