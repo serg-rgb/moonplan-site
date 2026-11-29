@@ -60,7 +60,9 @@ def cover_of(a, cfg):
 def nav_link(lang, cfg):
     return f'<a href="{cfg["base"]}/{lang}/#read">{e(STR[lang][2])}</a>'
 
-def stylesheet(cfg): return f'<link rel="stylesheet" href="{cfg["base"]}/assets/reading.css">'
+def stylesheet(cfg):
+    from render import static
+    return f'<link rel="stylesheet" href="{static(cfg, "/assets/reading.css")}">'
 
 def rail(lang, c, cfg):
     """Phase rail under the hero as real navigation. Targets: moon-phases article, today page, #discover (everyday plans = app features), Apollo hub;

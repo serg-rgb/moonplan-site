@@ -2,10 +2,11 @@
 slug: apollo-17
 section: apollo
 title: Apollo 17: l'ultimo allunaggio, un lancio notturno e il primo scienziato sulla Luna
-seoTitle: Apollo 17: l'ultima spedizione con allunaggio, la valle di Taurus-Littrow, Harrison Schmitt, cronologia secondo i dati della NASA
-description: Dicembre 1972. Il primo lancio notturno di un Saturn V, tre giorni nella valle di Taurus-Littrow, 30 km con il veicolo lunare, 110,52 kg di campioni e il primo scienziato sulla Luna, Harrison Schmitt. Finora l'ultima spedizione Apollo con allunaggio di esseri umani.
+seoTitle: Apollo 17: l’ultimo allunaggio
+description: Dicembre 1972. Un lancio notturno, tre giorni a Taurus-Littrow, 110,52 kg e il geologo Schmitt.
 author: Sergei Martynov
-updated: 2026-11-17
+published: 2026-11-17
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Harrison Schmitt accanto a un enorme masso spaccato nella valle di Taurus-Littrow
 figures:

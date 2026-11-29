@@ -2,10 +2,11 @@
 slug: apollo-13
 section: apollo
 title: Apollo 13: eine Explosion auf halbem Weg und die Rückkehr im Mondlandemodul
-seoTitle: Apollo 13: was mit dem Sauerstofftank geschah, wie die Besatzung zur Erde zurückkehrte, Chronik nach NASA-Daten
-description: April 1970. 55 Stunden und 54 Minuten nach dem Start explodierte ein Sauerstofftank im Servicemodul, die Landung wurde abgesagt. Die Besatzung umrundete den Mond und kehrte heim, wobei sie das Mondlandemodul als Rettungsboot nutzte. Eine Chronik nach NASA-Daten, Minute für Minute.
+seoTitle: Apollo 13: der Tank und der Weg nach Hause
+description: April 1970. Ein Tank explodierte 55 Stunden 54 Minuten nach dem Start. Die Crew kam mit der Landefähre heim.
 author: Sergei Martynov
-updated: 2026-11-17
+published: 2026-11-17
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Das beschädigte Servicemodul von Apollo 13 nach der Abtrennung: Die Explosion riss ein ganzes Verkleidungsteil ab
 figures:

@@ -2,10 +2,11 @@
 slug: apollo-8
 section: apollo
 title: Apollo 8: die ersten Menschen am Mond und der „Erdaufgang“
-seoTitle: Apollo 8: erster bemannter Flug zum Mond, 10 Umläufe, Erdaufgang
+seoTitle: Apollo 8: der erste bemannte Flug zum Mond
 description: Dezember 1968: Borman, Lovell und Anders erreichten als erste Menschen den Mond, umrundeten ihn 10-mal und fotografierten den Erdaufgang.
 author: Sergei Martynov
-updated: 2026-11-17
+published: 2026-11-17
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Die Erde geht über dem Mondhorizont auf, Aufnahme der Besatzung von Apollo 8 am 24. Dezember 1968
 figures:

@@ -2,10 +2,11 @@
 slug: apollo-7
 section: apollo
 title: Apollo 7: il primo volo con equipaggio della navicella Apollo
-seoTitle: Apollo 7: primo Apollo con equipaggio, 11 giorni in orbita, TV
-description: Ottobre 1968. Schirra, Eisele e Cunningham collaudarono Apollo per quasi 11 giorni in orbita e fecero le prime trasmissioni TV in diretta da una navicella USA.
+seoTitle: Apollo 7: il primo volo abitato di Apollo
+description: Ottobre 1968. Schirra, Eisele e Cunningham provarono l’Apollo in orbita terrestre per quasi 11 giorni.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Lancio del razzo Saturn IB con la navicella Apollo 7 dal complesso di lancio 34, 11 ottobre 1968
 figures:

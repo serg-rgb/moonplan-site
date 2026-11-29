@@ -5,7 +5,8 @@ title: Refranes y creencias populares sobre la Luna y qué hay de cierto en ello
 seoTitle: Refranes sobre la Luna: halo, cuernos, luna llena y qué es cierto
 description: Refranes sobre la Luna de Dal y de otros pueblos: halo para el mal tiempo, cuernos erguidos para el hielo, siembra en luna nueva. Qué explica la meteorología.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Un pueblo nevado de noche, con un ancho anillo de halo brillando alrededor de la Luna llena
 figures:
@@ -75,3 +76,7 @@ Estas reglas no tienen respaldo científico. De la siembra según las fases de l
 ## En resumen
 
 De los refranes lunares, los del tiempo son los que mejor se sostienen, y no se sostienen por la Luna, sino por las nubes y el aire a través de los cuales la vemos. Un halo, una media luna apagada y una Luna clara y fría dicen de verdad algo sobre el tiempo. No es cosa de la Luna en sí, sino de que muestra muy bien el estado del cielo.
+
+## Tablas de siembra
+
+Las señales de este artículo son folclore. Aquí no se lleva una tabla de siembra por cultivo. Está en [Lunar Planting Calendar](https://lunarplantingcalendar.com/). La regla de las fases y la revisión de la investigación están en [el calendario lunar del huerto](./moon-garden-calendar.html).

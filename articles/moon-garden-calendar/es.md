@@ -5,7 +5,8 @@ title: Calendario lunar para el jardín y el huerto: tradición y ciencia
 seoTitle: Calendario lunar del huerto 2027: tradición y ciencia
 description: ¿Sembrar en luna creciente lo que se cosecha sobre la tierra y las raíces en menguante? Fases lunares de primavera de 2027, qué dicen los estudios.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Un huerto de noche bajo una Luna creciente joven: bancales de lechuga, zanahorias y remolachas, judías en un tutor, una regadera en el camino
 figures:
@@ -70,3 +71,7 @@ Las fechas de las últimas heladas son distintas en cada zona, y las llevan los 
 ## El calendario lunar en Moonplan
 
 El planificador Moonplan muestra qué días se consideran tradicionalmente adecuados para las labores del jardín y explica el motivo de cada fecha. Es una tradición cultural, no un efecto científico, y la aplicación la presenta así. Moonplan calcula en su dispositivo las fases de la Luna y su hora para la ciudad que elija.
+
+## Dónde están las tablas de siembra
+
+Las fechas de arriba son límites de fase, para ponerlas junto a su propia temporada. Este sitio no publica un calendario cultivo por cultivo. Esas tablas están en [Lunar Planting Calendar](https://lunarplantingcalendar.com/).

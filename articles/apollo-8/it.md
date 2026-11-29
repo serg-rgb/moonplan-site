@@ -2,10 +2,11 @@
 slug: apollo-8
 section: apollo
 title: Apollo 8: i primi uomini alla Luna e la «Levata della Terra»
-seoTitle: Apollo 8: primo volo con equipaggio alla Luna, 10 orbite, Earthrise
+seoTitle: Apollo 8: il primo volo abitato verso la Luna
 description: Dicembre 1968: Borman, Lovell e Anders, primi a raggiungere la Luna, fecero 10 orbite e fotografarono la levata della Terra.
 author: Sergei Martynov
-updated: 2026-11-17
+published: 2026-11-17
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: La Terra sorge sopra l'orizzonte della Luna, fotografia dell'equipaggio di Apollo 8 del 24 dicembre 1968
 figures:

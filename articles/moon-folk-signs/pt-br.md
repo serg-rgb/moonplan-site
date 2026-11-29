@@ -5,7 +5,8 @@ title: Ditados populares sobre a Lua e o que há de verdade neles
 seoTitle: Ditados sobre a Lua: halo, pontas do crescente, lua cheia e geada
 description: Ditados sobre a Lua de Dal e de outros povos: halo para o mau tempo, pontas erguidas para o frio, plantio na lua nova. O que a meteorologia explica.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Uma vila de inverno à noite, com um largo anel de halo brilhando em volta da Lua cheia
 figures:
@@ -75,3 +76,7 @@ Essas regras não têm confirmação científica. Falamos do plantio conforme as
 ## O que sobra
 
 Dos ditados lunares, os do tempo são os que melhor se sustentam, e se sustentam não por causa da Lua, mas pelas nuvens e pelo ar através dos quais a vemos. Um halo, um crescente fosco e uma Lua clara e fria de fato dizem algo sobre o tempo. Não é coisa da Lua em si, e sim do fato de ela mostrar tão bem o estado do céu.
+
+## Tabelas de plantio
+
+Os ditos deste artigo são folclore. Uma tabela de datas de plantio por cultura não fica aqui. Ela está em [Lunar Planting Calendar](https://lunarplantingcalendar.com/). A regra das fases e a revisão da pesquisa estão no [calendário lunar da horta](./moon-garden-calendar.html).

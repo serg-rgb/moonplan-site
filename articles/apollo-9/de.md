@@ -2,10 +2,11 @@
 slug: apollo-9
 section: apollo
 title: Apollo 9: die Mondfähre Spider in der Erdumlaufbahn
-seoTitle: Apollo 9: erster Flug der Mondfähre, Spider, Gumdrop, Ausstieg
+seoTitle: Apollo 9: der erste Test der Mondlandefähre
 description: März 1969. McDivitt, Scott und Schweickart testeten zehn Tage die Mondfähre im Erdorbit: Abkopplung, Rendezvous, Ankopplung und Ausstieg ins All.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Die Mondfähre Spider von Apollo 9 mit ausgefahrenen Landebeinen vor der Erde, gesehen vom Kommandomodul aus
 figures:

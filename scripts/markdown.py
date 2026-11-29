@@ -33,7 +33,8 @@ def inline(s):
     s = e(s, quote=False)
     def link(m):
         url = m.group(2).replace('&amp;', '&')
-        if not re.match(r'(https?://|/|#)', url): raise ArticleError(f'bad link: {url}')
+        if re.match(r'(javascript|data):', url, re.I) or not re.match(r'(https?://|/|#|\./|\.\./)', url):
+            raise ArticleError(f'bad link: {url}')
         ext = url.startswith('http')
         return f'<a href="{e(url, quote=True)}"' + (' rel="noopener"' if ext else '') + f'>{m.group(1)}</a>'
     s = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, s)

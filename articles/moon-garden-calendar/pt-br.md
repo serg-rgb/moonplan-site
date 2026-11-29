@@ -5,7 +5,8 @@ title: Calendário lunar para o jardim e a horta: tradição e ciência
 seoTitle: Calendário lunar da horta 2027: tradição e ciência
 description: Plantar na lua crescente o que se colhe acima do solo e raízes na minguante? Fases da Lua na primavera de 2027, o que dizem os estudos e o que define o plantio.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Uma horta à noite sob uma jovem Lua crescente: canteiros de alface, cenoura e beterraba, feijão num tutor, um regador no caminho
 figures:
@@ -70,3 +71,7 @@ As datas das últimas geadas variam de lugar para lugar, e os serviços meteorol
 ## O calendário lunar no Moonplan
 
 O planejador Moonplan mostra quais dias são tradicionalmente considerados adequados para o trabalho no jardim e explica o motivo de cada data. É uma tradição cultural, não um efeito científico, e o app a apresenta assim. O Moonplan calcula no seu dispositivo as fases da Lua e os horários delas para a cidade que você escolher.
+
+## Onde ficam as tabelas de plantio
+
+As datas acima são limites de fase, para colocar ao lado da sua própria estação. Este site não publica um calendário cultura por cultura. Essas tabelas estão em [Lunar Planting Calendar](https://lunarplantingcalendar.com/).

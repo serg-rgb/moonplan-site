@@ -5,7 +5,8 @@ title: Proverbi popolari sulla Luna e che cosa c'è di vero
 seoTitle: Proverbi sulla Luna: alone, corna della falce, Luna piena e gelo
 description: Proverbi sulla Luna da Dal e da altri popoli: alone per il maltempo, corna dritte per il gelo, semina a Luna nuova. Cosa spiega la meteorologia.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Un villaggio invernale di notte, con un ampio alone luminoso intorno alla Luna piena
 figures:
@@ -75,3 +76,7 @@ Queste regole non hanno conferme scientifiche. Della semina secondo le fasi luna
 ## Che cosa resta
 
 Tra i proverbi lunari, quelli sul tempo reggono meglio, e reggono non per merito della Luna, ma delle nubi e dell'aria attraverso cui la vediamo. Un alone, una falce opaca e una Luna chiara e fredda dicono davvero qualcosa sul tempo. Non dipende dalla Luna in sé, ma dal fatto che mostra molto bene lo stato del cielo.
+
+## Tabelle di semina
+
+I detti di questo articolo sono folklore. Una tabella delle date di semina per coltura qui non c’è. È su [Lunar Planting Calendar](https://lunarplantingcalendar.com/). La regola delle fasi e la rassegna delle ricerche sono nel [calendario lunare dell’orto](./moon-garden-calendar.html).

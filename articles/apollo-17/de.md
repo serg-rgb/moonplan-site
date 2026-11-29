@@ -2,10 +2,11 @@
 slug: apollo-17
 section: apollo
 title: Apollo 17: die letzte Landung, ein Nachtstart und der erste Wissenschaftler auf dem Mond
-seoTitle: Apollo 17: die letzte Expedition mit Mondlandung, das Tal Taurus-Littrow, Harrison Schmitt, Chronik nach NASA-Daten
-description: Dezember 1972. Der erste Nachtstart einer Saturn V, drei Tage im Tal Taurus-Littrow, 30 km im Mondauto, 110,52 kg Proben und der erste Wissenschaftler auf dem Mond, Harrison Schmitt. Die bisher letzte Apollo-Expedition mit Landung von Menschen.
+seoTitle: Apollo 17: die letzte Landung
+description: Dezember 1972. Ein Nachtstart, drei Tage im Taurus-Littrow, 110,52 kg Proben und Geologe Harrison Schmitt.
 author: Sergei Martynov
-updated: 2026-11-17
+published: 2026-11-17
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Harrison Schmitt neben einem riesigen gespaltenen Felsblock im Tal Taurus-Littrow
 figures:

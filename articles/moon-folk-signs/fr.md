@@ -5,7 +5,8 @@ title: Dictons populaires sur la Lune : ce qu'il y a de vrai
 seoTitle: Dictons sur la Lune : halo, cornes du croissant, pleine Lune
 description: Dictons sur la Lune chez Dal et d'autres peuples : cercle pour le mauvais temps, cornes dressées pour le gel, semis à la nouvelle Lune. Ce que dit la météo.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Un village d'hiver la nuit, un large halo lumineux autour de la pleine Lune
 figures:
@@ -75,3 +76,7 @@ Ces règles n'ont aucune confirmation scientifique. Nous parlons plus en détail
 ## Ce qu'il en reste
 
 Parmi les dictons sur la Lune, ceux du temps tiennent le mieux, et ils tiennent non à cause de la Lune, mais grâce aux nuages et à l'air à travers lesquels nous la voyons. Un halo, un croissant terne et une Lune claire et froide disent bel et bien quelque chose du temps. Ce n'est pas l'affaire de la Lune elle-même, mais du fait qu'elle montre très bien l'état du ciel.
+
+## Tableaux de semis
+
+Les dictons de cet article sont du folklore. Un tableau des dates de semis par culture n’est pas tenu ici. Il est sur [Lunar Planting Calendar](https://lunarplantingcalendar.com/). La règle des phases et la revue des recherches sont dans [le calendrier lunaire du jardin](./moon-garden-calendar.html).

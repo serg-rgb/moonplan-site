@@ -5,7 +5,8 @@ title: Folk signs about the Moon and what is true in them
 seoTitle: Moon folk signs: halo, crescent horns, full Moon, and the science
 description: Moon signs from Dal and other peoples: a ring for bad weather, steep horns for frost, sowing at new Moon. What meteorology explains and what stays belief.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: A winter village at night with a wide halo ring glowing around the full Moon
 figures:
@@ -75,3 +76,7 @@ There is no scientific confirmation for these rules. We cover sowing by the Moon
 ## So what is left
 
 Of the Moon signs, the weather ones hold up best, and they hold up not because of the Moon but because of the clouds and the air through which we see it. A halo ring, a dim crescent and a clear cold Moon do tell us something about the weather. It is not the Moon itself, but the fact that it shows the state of the sky so well.
+
+## Sowing tables
+
+The signs in this article are folklore. A table of sowing dates by crop is not kept here. It is on [Lunar Planting Calendar](https://lunarplantingcalendar.com/). The phase rule and the research review are in [the lunar garden calendar](./moon-garden-calendar.html).

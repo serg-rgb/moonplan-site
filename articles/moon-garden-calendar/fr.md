@@ -5,7 +5,8 @@ title: Calendrier lunaire pour le jardin et le potager : tradition et science
 seoTitle: Calendrier lunaire du jardin 2027 : tradition et science
 description: Planter en Lune croissante ce qui se récolte hors du sol, les racines en décroissante ? Phases au printemps 2027 et ce que disent les études.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Un potager la nuit sous un jeune croissant de Lune : planches de laitue, de carottes et de betteraves, haricots sur un tuteur, un arrosoir dans l'allée
 figures:
@@ -70,3 +71,7 @@ Les dates des dernières gelées diffèrent d'un endroit à l'autre, et ce sont 
 ## Le calendrier lunaire dans Moonplan
 
 Le planificateur Moonplan montre quels jours sont traditionnellement jugés propices aux travaux du jardin et explique la raison de chaque date. C'est une tradition culturelle, pas un effet scientifique, et l'application la présente ainsi. Moonplan calcule sur votre appareil les phases de la Lune et leur heure pour la ville que vous choisissez.
+
+## Où sont les tableaux de semis
+
+Les dates ci-dessus sont des limites de phase, à poser à côté de votre propre saison. Ce site ne publie pas un calendrier culture par culture. Ces tableaux sont sur [Lunar Planting Calendar](https://lunarplantingcalendar.com/).

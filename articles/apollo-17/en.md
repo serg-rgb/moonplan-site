@@ -2,10 +2,11 @@
 slug: apollo-17
 section: apollo
 title: Apollo 17: the last landing, a night launch and the first scientist on the Moon
-seoTitle: Apollo 17: the last expedition to land on the Moon, the Taurus-Littrow valley, Harrison Schmitt, a timeline from NASA data
-description: December 1972. The first night launch of a Saturn V, three days in the Taurus-Littrow valley, 30 km in the lunar rover, 110.52 kg of samples and the first scientist on the Moon, Harrison Schmitt. To date, the last Apollo expedition to land people.
+seoTitle: Apollo 17: the last landing
+description: December 1972. A night launch, three days in Taurus-Littrow, 110.52 kg of samples and geologist Harrison Schmitt.
 author: Sergei Martynov
-updated: 2026-11-17
+published: 2026-11-17
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Harrison Schmitt beside a huge split boulder in the Taurus-Littrow valley
 figures:

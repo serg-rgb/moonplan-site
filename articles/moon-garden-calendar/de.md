@@ -5,7 +5,8 @@ title: Mondkalender für Garten und Beet: Tradition und Wissenschaft
 seoTitle: Mondkalender für den Garten 2027: Tradition und Wissenschaft
 description: Oberirdisches bei zunehmendem, Wurzelgemüse bei abnehmendem Mond setzen? Mondphasen im Frühjahr 2027, was Studien sagen und was die Saatzeit wirklich bestimmt.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Ein Gemüsegarten nachts unter einer jungen Mondsichel: Beete mit Salat, Möhren und Roter Bete, Bohnen an einer Stütze, eine Gießkanne auf dem Weg
 figures:
@@ -70,3 +71,7 @@ Die Termine der letzten Fröste sind von Ort zu Ort verschieden, die örtlichen 
 ## Mondkalender in Moonplan
 
 Der Planer Moonplan zeigt, welche Tage für Gartenarbeiten traditionell als geeignet gelten, und erklärt den Grund für jedes Datum. Das ist eine kulturelle Tradition, kein wissenschaftlicher Effekt, und so stellt die App sie auch dar. Die Mondphasen und ihre Zeiten berechnet Moonplan auf Ihrem Gerät für die von Ihnen gewählte Stadt.
+
+## Wo die Aussaattabellen stehen
+
+Die Daten oben sind Phasengrenzen, neben die eigene Saison gelegt. Einen Kultur-für-Kultur-Kalender gibt es auf dieser Website nicht. Die Tabellen stehen auf [Lunar Planting Calendar](https://lunarplantingcalendar.com/).

@@ -2,10 +2,11 @@
 slug: apollo-1
 section: apollo
 title: Apollo 1: the fire at Launch Complex 34
-seoTitle: Apollo 1: the crew, the fire of January 27, 1967 and what changed
+seoTitle: Apollo 1: the fire of 27 January 1967
 description: On January 27, 1967, Grissom, White and Chaffee died during a ground test. How it happened, what the board found and what changed in the spacecraft.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Virgil Grissom, Edward White and Roger Chaffee in front of Launch Complex 34, January 1967
 figures:

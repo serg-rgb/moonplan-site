@@ -22,7 +22,7 @@ Open http://localhost:4817/en/ (or `/de/`, `/es/`, `/fr/`, `/it/`, `/pt-br/`, `/
 - `legal/`: privacy, terms and publisher text for each language. es, fr, it, pt-br and ru are convenience translations of the English text (each intro says the English version applies); they are not lawyer-reviewed.
 - `site.json`: company, contact, origin and eventual App Store URL.
 - `scripts/render.py`: shared HTML templates.
-- `news.json`: the four science-news cards (see below). Rendered by `scripts/news.py`.
+- `news/{slug}/{lang}.md`: each news story (see below). Rendered by `scripts/news.py`.
 - `assets/`: styles, progressive enhancement, local fonts and real app screenshots.
 - `vercel.json`: static build, output directory and URL handling.
 
@@ -71,7 +71,15 @@ Reports and screenshots default to `verification/`. `deliverables/` contains the
 
 The landing pages (not legal/support/root) draw the Moon on `canvas#space` with plain WebGL: `assets/space/space.js` (phase maths in `moonphase.js`, textures `*.webp`), styled by `assets/space.css`. No library, no network except same-origin files; reduced motion draws one still frame, and without WebGL the page keeps its dark background. HUD words come from `content/{lang}.json` (`moonNow`, `lit`, `waxing`, `waning`, `moonCredit`). Credits: Moon colour map and surface data from NASA SVS CGI Moon Kit 4720 (LRO LROC colour, LOLA elevation); news illustrations are Moonplan renders from the same LRO data.
 
-News (`news.json`), update weekly: keep 4 items, newest or most relevant first. Each item has `id`, `url` (https, original source), `source`, `date` (YYYY-MM-DD), `image` (file name without extension in `assets/news/`) and `text` with `title`, `summary` and `alt` in all 8 languages (`ru`, `en`, `de`, `es`, `fr`, `it`, `pt-br`, `ja`); a missing language falls back to English. Paraphrase briefly, keep numbers exact, add no claims. Set `updated`, rebuild, run the check. Section labels are in `content/{lang}.json` (`news*`, `illustrationCredit`).
+News lives in `news/{slug}/{lang}.md`. Front matter: `slug` (folder name), `date` (YYYY-MM-DD, used in the URL `/{lang}/news/{year}/{month}/{slug}.html`), `updated`, `source`, `sourceUrl` (https), `image` (file in `assets/news/` without extension), `credit`, `imageAlt`, `title`, `description`, `author` (the name already used on the articles of that language), optional `related` (article slugs). The body is an original summary that cites the source; do not paste the source text.
+
+The home page shows the 4 newest stories that are also among the latest 10 and not older than 90 days on the UTC build date (`FEED_KEEP`, `FEED_DAYS`, `HOME_COUNT` in `scripts/news.py`). Older stories leave the home page and the news feed, and stay at their own URL, in `/{lang}/news/{year}/` and `/{lang}/news/{year}/{month}/`, in the sitemap and in `/{lang}/news/feed.xml`. Those archive pages are indexable. Add a language by adding `{lang}.md`; a missing language simply has no page.
+
+The author page is `/{lang}/author/`. The visible biography and photo are marked TODO until the owner replaces them. Do not invent a biography. The byline links there, and Article / NewsArticle `author.url` uses the same address.
+
+`sitemap.xml` is an index. Child sitemaps (`sitemap-pages.xml`, `sitemap-articles.xml`, `sitemap-news.xml`, `sitemap-today.xml`) carry `lastmod`. `robots.txt` points at the index. A daily Vercel cron calls `/api/rebuild`, which POSTs `DEPLOY_HOOK_URL` if that variable is set, so the UTC table on Moon today stays current. Yandex Webmaster is a separate account step: submit `https://moonplan.day/sitemap.xml` there.
+
+Fonts in `assets/fonts/*.woff2` are subset WOFF2 of the OFL Unbounded and Manrope sources (the `.ttf` files stay in the repo and are not copied into `dist`). `Cache-Control` for `/assets/` is set in `vercel.json`. Moonplan does not publish sowing calendars; those stay on https://lunarplantingcalendar.com/ .
 
 ## Articles
 

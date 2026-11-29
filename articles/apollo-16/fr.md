@@ -2,10 +2,11 @@
 slug: apollo-16
 section: apollo
 title: Apollo 16 : les hautes terres de Descartes et le saut avec salut
-seoTitle: Apollo 16 : les hautes terres de Descartes, une anomalie du moteur, 95,71 kg d'échantillons, chronologie d'après les données de la NASA
-description: Avril 1972. Un alunissage retardé de près de six heures à cause d'une anomalie du moteur du module de service, trois sorties totalisant 20 heures 14 minutes, 27 km en véhicule lunaire à travers les hautes terres de Descartes et 95,71 kg d'échantillons.
+seoTitle: Apollo 16 : Descartes et 95,71 kg
+description: Avril 1972. Une panne de moteur a retardé l’alunissage. Trois sorties, 27 km et 95,71 kg.
 author: Sergei Martynov
-updated: 2026-11-17
+published: 2026-11-17
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: John Young en plein saut, saluant le drapeau américain ; à gauche le module lunaire Orion, à côté le véhicule lunaire
 figures:
