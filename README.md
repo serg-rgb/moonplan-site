@@ -75,7 +75,7 @@ News lives in `news/{slug}/{lang}.md`. Front matter: `slug` (folder name), `date
 
 The home page shows the 4 newest stories that are also among the latest 10 and not older than 90 days on the UTC build date (`FEED_KEEP`, `FEED_DAYS`, `HOME_COUNT` in `scripts/news.py`). Older stories leave the home page and the news feed, and stay at their own URL, in `/{lang}/news/{year}/` and `/{lang}/news/{year}/{month}/`, in the sitemap and in `/{lang}/news/feed.xml`. Those archive pages are indexable. Add a language by adding `{lang}.md`; a missing language simply has no page.
 
-The author page is `/{lang}/author/`. The visible biography and photo are marked TODO until the owner replaces them. Do not invent a biography. The byline links there, and Article / NewsArticle `author.url` uses the same address.
+The author page is `/{lang}/author/`. The portrait is the owner's photograph (`assets/author/`, 4:5 at 400 and 800 px, JPEG, WebP and AVIF). The biography is still marked TODO until the owner sends the text. Do not invent a biography. The byline links to the author page and shows a small square crop. Article and NewsArticle `author.url` and `image` use the same person.
 
 `sitemap.xml` is an index. Child sitemaps (`sitemap-pages.xml`, `sitemap-articles.xml`, `sitemap-news.xml`, `sitemap-today.xml`) carry `lastmod`. `robots.txt` points at the index. A daily Vercel cron calls `/api/rebuild`, which POSTs `DEPLOY_HOOK_URL` if that variable is set, so the UTC table on Moon today stays current. Yandex Webmaster is a separate account step: submit `https://moonplan.day/sitemap.xml` there.
 

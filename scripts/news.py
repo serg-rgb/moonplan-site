@@ -402,7 +402,7 @@ def build(root, out, cfg, contents):
                 {'@type': 'BreadcrumbList', 'itemListElement': crumbs},
             ]}
             byline = (f'<p class="article-byline"><span>{e(c["articleAuthor"])}</span> '
-                      f'<a href="{base}/{lang}/author/">{e(m["author"])}</a></p>'
+                      f'<a href="{base}/{lang}/author/">{__import__("author").avatar(cfg)}{e(m["author"])}</a></p>'
                       f'<p class="article-meta"><time datetime="{m["date"]}">{e(format_date(m["date"], lang))}</time></p>')
             body = (f'<main id="main" class="article-page wrap">{nav}<article class="article"><header class="article-head">'
                     f'<p class="eyebrow">{e(c["newsEyebrow"])}</p><h1>{e(m["title"])}</h1>{byline}</header>{figure}{toc_html}'

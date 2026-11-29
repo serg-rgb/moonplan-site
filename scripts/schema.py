@@ -28,8 +28,17 @@ def publisher(cfg):
         org['sameAs'] = [cfg['appStoreUrl']]
     return org
 
+def author_image(cfg):
+    """The published portrait. JPEG URL: crawlers that only fetch one image get a file they can read."""
+    return {
+        '@type': 'ImageObject',
+        'url': cfg['url'] + '/assets/author/sergei-martynov-800.jpg',
+        'width': 800,
+        'height': 1000,
+    }
+
 def person(cfg, lang, name):
-    return {'@type': 'Person', 'name': name, 'url': f'{cfg["url"]}/{lang}/author/'}
+    return {'@type': 'Person', 'name': name, 'url': f'{cfg["url"]}/{lang}/author/', 'image': author_image(cfg)}
 
 def home_graph(lang, c, cfg):
     """SoftwareApplication + MobileApplication, Organization and WebSite for a language home page."""
