@@ -6,9 +6,15 @@ const canvas = document.getElementById('space');
 if (!canvas) throw new Error('canvas#space missing');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 760px)').matches;
-const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
-
 const phase = moonPhase(new Date());
+// Phones and reduced motion get a still phase image. WebGL is the desktop background, and it starts after load.
+let gl = null;
+if (!small && !reduce) gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+
+function showStill() {
+  publishCaption(phase);
+  document.documentElement.classList.add('space-still', 'space-ready');
+}
 publishCaption(phase);
 
 function publishCaption(p) {
@@ -124,7 +130,7 @@ async function start() {
   let ready = performance.now();
   if (big) texture(tex('moon_4k'), 0).then(() => texture(tex('normal_2k'), 1));
   else if (!small) texture(tex('normal_2k'), 1);
-  document.documentElement.classList.add('space-ready');
+  document.documentElement.classList.add('space-ready', 'webgl-on');
 
   let W = 0, H = 0, px = 1;
   function resize() {
@@ -189,4 +195,10 @@ async function start() {
   else requestAnimationFrame(loop);
 }
 
-if (!gl) document.documentElement.classList.add('no-webgl'); else start().catch((e) => { console.error(e); document.documentElement.classList.add('no-webgl'); });
+if (!gl) showStill();
+else {
+  const boot = () => start().catch((err) => { console.error(err); showStill(); document.documentElement.classList.add('no-webgl'); });
+  const later = () => ('requestIdleCallback' in window ? requestIdleCallback(boot, { timeout: 1200 }) : setTimeout(boot, 250));
+  if (document.readyState === 'complete') later();
+  else addEventListener('load', later, { once: true });
+}

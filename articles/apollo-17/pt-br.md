@@ -2,10 +2,11 @@
 slug: apollo-17
 section: apollo
 title: Apollo 17: o último pouso, um lançamento noturno e o primeiro cientista na Lua
-seoTitle: Apollo 17: a última expedição com pouso na Lua, o vale de Taurus-Littrow, Harrison Schmitt, cronologia segundo dados da NASA
-description: Dezembro de 1972. O primeiro lançamento noturno de um Saturn V, três dias no vale de Taurus-Littrow, 30 km no veículo lunar, 110,52 kg de amostras e o primeiro cientista na Lua, Harrison Schmitt. Até hoje, a última expedição Apollo com pouso de pessoas.
+seoTitle: Apollo 17: o último pouso
+description: Dezembro de 1972. Um lançamento noturno, três dias em Taurus-Littrow, 110,52 kg e o geólogo Schmitt.
 author: Sergei Martynov
-updated: 2026-11-17
+published: 2026-11-17
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Harrison Schmitt ao lado de um enorme rochedo partido no vale de Taurus-Littrow
 figures:

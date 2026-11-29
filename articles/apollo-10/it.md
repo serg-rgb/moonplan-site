@@ -2,10 +2,11 @@
 slug: apollo-10
 section: apollo
 title: Apollo 10: la prova generale dell'allunaggio
-seoTitle: Apollo 10: Snoopy a 14 km dalla Luna, Charlie Brown, rientro record
-description: Maggio 1969. Stafford, Young e Cernan fecero presso la Luna tutto tranne allunare: il modulo lunare Snoopy scese fino a circa 14 km sul Mare della Tranquillità.
+seoTitle: Apollo 10: una prova a 14 km dalla Luna
+description: Maggio 1969. Stafford, Young e Cernan provarono l’allunaggio. Snoopy scese a circa 14 km.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: L'equipaggio di Apollo 10 davanti a un razzo Saturn V sul complesso di lancio 39B, maggio 1969
 figures:

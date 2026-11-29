@@ -21,7 +21,7 @@ function files(){
   for(const f of walk(path.join(dist,'assets','today')))if(/\.(json|js)$/.test(f))list.push(f);  // assets/vendor is a third-party library and is not scanned
   return list;
 }
-const KINDS={moon:'moon',apollo:'apollo',luna:'luna',china:'china',new:'new'};
+const KINDS={moon:'moon',garden:'garden',apollo:'apollo',luna:'luna',china:'china',new:'new',news:'news'};
 const num=s=>parseFloat(s.replace(/[^\d.,-]/g,'').replace(/[\s  ]/g,'').replace(',','.'));
 const frameOf=src=>Number(src.match(/\/(\d{3})(?:-800)?\.webp/)[1]);
 module.exports=async function checkToday(browser,base){
@@ -34,7 +34,7 @@ module.exports=async function checkToday(browser,base){
     const rel=path.relative(dist,f),html=fs.readFileSync(f,'utf8'),n=(html.match(/class="app-banner"/g)||[]).length;
     if(rel==='index.html'||rel==='404.html')assert.equal(n,0,`${rel}: no banner on chooser/404`);
     else{assert.equal(n,1,`${rel}: exactly one banner`);assert(!html.includes('article-cta'),`${rel}: old CTA block`);
-      const m=rel.match(/^[^/]+\/(moon|apollo|luna|china|new)\//);const kind=rel.endsWith('/today/index.html')||rel.includes('today/')?'today':m?KINDS[m[1]]:/^[^/]+\/index\.html$/.test(rel)?'home':'general';
+      const m=rel.match(/^[^/]+\/(moon|garden|apollo|luna|china|new)\//);const kind=rel.includes('/news/')?'news':rel.endsWith('/today/index.html')||rel.includes('/today/')?'today':m?KINDS[m[1]]:/^[^/]+\/index\.html$/.test(rel)?'home':'general';
       assert(html.includes(`data-banner="${kind}"`),`${rel}: banner kind ${kind}`);}
     checks++;
   }

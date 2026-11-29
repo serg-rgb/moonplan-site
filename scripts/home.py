@@ -4,7 +4,7 @@ from html import escape as e
 import reading
 from reading import shorten
 
-MAIN = {'moon': 'moon-folk-signs', 'apollo': 'apollo-11', 'luna': 'lunokhod-1', 'china': 'change-4', 'new': 'artemis-2'}
+MAIN = {'moon': 'moon-folk-signs', 'garden': 'moon-pause-new-full', 'apollo': 'apollo-11', 'luna': 'lunokhod-1', 'china': 'change-4', 'new': 'artemis-2'}
 THUMB_H, THUMB_MAX_W = 72, 144
 
 def _link(a, lang, cfg):
@@ -74,6 +74,6 @@ def extras(c):
 
 def middle(lang, c, cfg):
     """Everything between the phase rail and the "how" section, in the order of layout A."""
-    return ''.join([today_block(lang, c, cfg), groups_block(('moon',), lang, c, cfg), groups_block(('apollo',), lang, c, cfg), discover(lang, c, cfg),
+    return ''.join([today_block(lang, c, cfg), groups_block(('moon', 'garden'), lang, c, cfg), groups_block(('apollo',), lang, c, cfg), discover(lang, c, cfg),
                     groups_block(('luna',), lang, c, cfg), feature_block(1, lang, c, cfg),
                     groups_block(('china', 'new'), lang, c, cfg, 'read-pair'), feature_block(2, lang, c, cfg), extras(c)])

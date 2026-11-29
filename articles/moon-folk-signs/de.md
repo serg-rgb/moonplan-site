@@ -5,7 +5,8 @@ title: Bauernregeln und Volksglaube zum Mond: was daran stimmt
 seoTitle: Volksglaube zum Mond: Halo, Sichel, Vollmond und was daran stimmt
 description: Mondregeln aus Dals Sammlung und von anderen Völkern: Ring für schlechtes Wetter, steile Sichel für Frost, Aussaat bei Neumond. Was die Meteorologie erklärt.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Ein Dorf in einer Winternacht, um den Vollmond leuchtet ein breiter Halo-Ring
 figures:
@@ -75,3 +76,7 @@ Wissenschaftlich belegt sind diese Regeln nicht. Ausführlicher über das Säen 
 ## Was bleibt
 
 Von den Mondregeln halten sich die Wetterregeln am besten, und sie halten sich nicht wegen des Mondes, sondern wegen der Wolken und der Luft, durch die wir ihn sehen. Ein Halo, eine matte Sichel und ein klarer, kalter Mond sagen tatsächlich etwas über das Wetter. Es liegt nicht am Mond selbst, sondern daran, dass er den Zustand des Himmels so gut zeigt.
+
+## Aussaattabellen
+
+Die Zeichen in diesem Artikel sind Folklore. Eine Tabelle der Aussaattermine nach Kultur wird hier nicht geführt. Sie steht auf [Lunar Planting Calendar](https://lunarplantingcalendar.com/). Die Phasenregel und der Forschungsüberblick stehen im [Mondkalender für den Garten](./moon-garden-calendar.html).

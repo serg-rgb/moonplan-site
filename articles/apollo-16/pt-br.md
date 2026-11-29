@@ -2,10 +2,11 @@
 slug: apollo-16
 section: apollo
 title: Apollo 16: as terras altas de Descartes e o salto com continência
-seoTitle: Apollo 16: as terras altas de Descartes, uma falha no motor, 95,71 kg de amostras, cronologia segundo dados da NASA
-description: Abril de 1972. Um pouso atrasado quase seis horas por uma falha no motor do módulo de serviço, três saídas somando 20 horas e 14 minutos, 27 km no veículo lunar pelas terras altas de Descartes e 95,71 kg de amostras.
+seoTitle: Apollo 16: Descartes e 95,71 kg
+description: Abril de 1972. Uma falha no motor atrasou o pouso. Três saídas, 27 km e 95,71 kg de amostras.
 author: Sergei Martynov
-updated: 2026-11-17
+published: 2026-11-17
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: John Young em um salto, fazendo continência à bandeira dos EUA; à esquerda o módulo lunar Orion e, ao lado, o veículo lunar
 figures:

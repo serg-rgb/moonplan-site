@@ -4,9 +4,12 @@ from news import news_section
 import reading
 import home
 from banner import banner, stylesheet as banner_css
+from schema import home_graph, json_ld
 
 LANGS = ('en', 'de', 'es', 'fr', 'it', 'pt-br', 'ru', 'ja')
-SECTIONS = ('moon', 'apollo', 'luna', 'china', 'new')  # article sections: /{lang}/{section}/; strings articleSection_{section} in content/*.json
+# article sections: /{lang}/{section}/; strings articleSection_{section} in content/*.json
+# garden is tradition-and-science writing. Sowing calendars stay on lunarplantingcalendar.com.
+SECTIONS = ('moon', 'garden', 'apollo', 'luna', 'china', 'new')
 NAMES = {'en': 'English', 'de': 'Deutsch', 'es': 'Español', 'fr': 'Français', 'it': 'Italiano',
          'pt-br': 'Português', 'ru': 'Русский', 'ja': '日本語'}
 CODES = {'pt-br': 'PT', 'ja': '日本語'}  # short label in the header switcher
@@ -31,18 +34,24 @@ def langs(lang, page, base, label):
 def footer_langs(lang, page, base, label):
     return f'<nav class="footer-languages" aria-label="{e(label,quote=True)}">{lang_links(lang,page,base)}</nav>'
 
+def static(cfg, path):
+    """Asset URL with a content hash so a long cache does not pin an old file."""
+    v = cfg.get('assetVersion', '')
+    return f'{cfg["base"]}{path}' + (f'?v={v}' if v else '')
+
 def analytics(cfg):
     # Vercel Web Analytics (cookieless). Production builds only; see the privacy policy, section "This website".
     src = cfg.get('analyticsScript')
     return f'<script defer src="{cfg["base"]}{src}"></script>' if src and not cfg['noindex'] else ''
 
-def head(lang, c, cfg, page='', title=None, description=None, noindex=False, root=False, space=False, alts=None, og='website', image=None):
+def head(lang, c, cfg, page='', title=None, description=None, noindex=False, root=False, space=False, alts=None, og='website', image=None, image_size=None):
     base = cfg['base']
     url = cfg['url'] + ('/' if root else f'/{lang}/{page}')
     alternates = ''.join(f'<link rel="alternate" hreflang="{tag(l)}" href="{cfg["url"]}/{l}/{page}">' for l in LANGS)
     title, description = title or c['title'], description or c['description']
-    space_js = f'<script type="module" src="{base}/assets/space/space.js"></script>' if space else ''
-    space_css = f'<link rel="stylesheet" href="{base}/assets/space.css">' if space else ''
+    space_js = f'<script type="module" src="{static(cfg, "/assets/space/space.js")}"></script>' if space else ''
+    space_css = f'<link rel="stylesheet" href="{static(cfg, "/assets/space.css")}">' if space else ''
+    iw, ih = image_size or (1200, 630)
     # No inline script is needed. The CSP is also enforced on GitHub Pages via this meta tag.
     csp = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
     return f'''<!doctype html>
@@ -53,11 +62,13 @@ def head(lang, c, cfg, page='', title=None, description=None, noindex=False, roo
 {alts if alts is not None else alternates + '<link rel="alternate" hreflang="x-default" href="' + cfg['url'] + ('/' if not page else '/en/' + page) + '">'}
 <meta property="og:type" content="{og}"><meta property="og:site_name" content="Moonplan"><meta property="og:locale" content="{c['locale']}">
 <meta property="og:title" content="{e(title, quote=True)}"><meta property="og:description" content="{e(description, quote=True)}"><meta property="og:url" content="{url}">
-<meta property="og:image" content="{image or cfg['url'] + '/assets/og-image.png'}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Moonplan">
+<meta property="og:image" content="{image or cfg['url'] + '/assets/og-image.png'}"><meta property="og:image:width" content="{iw}"><meta property="og:image:height" content="{ih}"><meta property="og:image:alt" content="Moonplan">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title, quote=True)}"><meta name="twitter:description" content="{e(description, quote=True)}"><meta name="twitter:image" content="{image or cfg['url'] + '/assets/og-image.png'}">
 <meta name="theme-color" content="#070711"><link rel="icon" href="{base}/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{base}/assets/apple-touch-icon.png">
-<link rel="preload" href="{base}/assets/fonts/manrope_regular.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="{base}/assets/site.css"><link rel="stylesheet" href="{base}/assets/responsive.css">{space_css}
-<script defer src="{base}/assets/site.js"></script>{analytics(cfg)}{space_js}</head>'''
+<link rel="preload" href="{base}/assets/fonts/manrope-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{base}/assets/fonts/Unbounded-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{static(cfg, '/assets/site.css')}"><link rel="stylesheet" href="{static(cfg, '/assets/responsive.css')}">{space_css}
+<script defer src="{static(cfg, '/assets/site.js')}"></script>{analytics(cfg)}{space_js}</head>'''
 
 def header(lang, c, cfg, page='', extra=''):
     base = cfg['base']
@@ -72,7 +83,7 @@ def footer(lang,c,cfg,page=''):
     base=cfg['base']
     hub=''.join(f'<a href="{base}/{lang}/{s}/">{e(c["articleSection_"+s])}</a>' for s in SECTIONS if lang in cfg.get('hubs',{}).get(s,()))
     return f'''<footer class="site-footer wrap"><div class="footer-top"><div><a class="brand" href="{base}/{lang}/">{moon_mark()}<span>Moonplan</span></a><p>{e(c['footerLine'])}</p></div>
-<nav aria-label="{e(c['legalNotice'])}"><a href="{base}/{lang}/privacy.html">{e(c['privacy'])}</a><a href="{base}/{lang}/terms.html">{e(c['terms'])}</a><a href="{base}/{lang}/support.html">{e(c['support'])}</a><a href="{base}/{lang}/publisher.html">{e(c['legalNotice'])}</a>{hub}<a href="{base}/{lang}/today/">{e(c['today']['nav'])}</a></nav></div>
+<nav aria-label="{e(c['legalNotice'])}"><a href="{base}/{lang}/privacy.html">{e(c['privacy'])}</a><a href="{base}/{lang}/terms.html">{e(c['terms'])}</a><a href="{base}/{lang}/support.html">{e(c['support'])}</a><a href="{base}/{lang}/publisher.html">{e(c['legalNotice'])}</a><a href="{base}/{lang}/today/">{e(c['today']['nav'])}</a><a href="{base}/{lang}/news/">{e(c['newsHub'])}</a>{hub}<a href="{base}/{lang}/author/">{e(c['authorNav'])}</a></nav></div>
 <div class="footer-bottom"><span>© 2026 Aurelia Labs LLC</span>{footer_langs(lang,page,base,c['language'])}<a href="{base}/{lang}/publisher.html#credits">{e(c['credits'])}</a></div></footer></body></html>'''
 
 def phone(lang, kind, alt, cfg, hero=False):
@@ -94,8 +105,15 @@ def cta(c,cfg,href,lang='en'):
         return f'<a class="store-badge" href="{e(cfg["appStoreUrl"],quote=True)}" rel="noopener"><img src="{cfg["base"]}/assets/badges/{name}" alt="{e(c["download"],quote=True)}" height="56" width="{width}" decoding="async"></a>'
     return f'<a class="button" href="{e(href,quote=True)}">{e(c["cta"])}<span aria-hidden="true">↗</span></a>'
 
+def still_moon(cfg):
+    """Phase frame for the mobile background. Same index space.js would pick, baked in so it is not late LCP."""
+    from today import snapshot
+    return f'{cfg["base"]}/assets/today/phases/{snapshot()["frame"]}-800.webp'
+
 def landing(lang,c,cfg):
-    result=head(lang,c,cfg,noindex=cfg['noindex'],space=True).replace('</head>',reading.stylesheet(cfg)+banner_css(cfg)+'</head>',1)+header(lang,c,cfg,extra=reading.nav_link(lang,cfg)).replace('<body>','<body class="has-space"><canvas id="space" aria-hidden="true"></canvas>',1)
+    moon=still_moon(cfg)
+    preload=f'<link rel="preload" as="image" href="{moon}" media="(max-width: 760px)" fetchpriority="high">'
+    result=head(lang,c,cfg,noindex=cfg['noindex'],space=True).replace('</head>',reading.stylesheet(cfg)+banner_css(cfg)+preload+json_ld(home_graph(lang,c,cfg))+'</head>',1)+header(lang,c,cfg,extra=reading.nav_link(lang,cfg)).replace('<body>',f'<body class="has-space"><canvas id="space" aria-hidden="true"></canvas><img class="still-moon" src="{moon}" alt="" width="800" height="800" fetchpriority="high" decoding="async">',1)
     result+=f'''<main id="main"><section class="hero wrap"><div class="hero-copy"><p class="eyebrow"><span class="tiny-moon" aria-hidden="true"></span>{e(c['eyebrow'])}</p>
 <h1>{lines(c['hero'])}</h1><p class="intro">{e(c['intro'])}</p><p class="hero-body">{e(c['heroBody'])}</p><div class="hero-actions">{cta(c,cfg,'#discover',lang)}<p class="release">{e(c['status']) if not cfg['appStoreUrl'] else e(c['compatibility'])}</p></div>
 <ul class="proof">{''.join('<li>'+e(p)+'</li>' for p in c['proof'])}</ul></div>
@@ -132,7 +150,7 @@ def support(lang,c,cfg):
     return result+footer(lang,c,cfg,page)
 
 def root_page(c,cfg,error=False):
-    title = c['notFoundTitle'] if error else 'Moonplan · Choose your language'
+    title = c['notFoundTitle'] if error else 'Moonplan — lunar calendar for iPhone · 8 languages'
     result=head('en',c,cfg,title=title,noindex=cfg['noindex'] or error,root=True)
     result+=f'<body class="language-page"><main id="main"><a class="brand" href="{cfg["base"]}/">{moon_mark()}<span>Moonplan</span></a><p class="eyebrow">{"404" if error else " · ".join(NAMES[l] for l in LANGS)}</p><h1>{e(c["notFoundTitle"] if error else c["rootTitle"])}</h1><p>{e(c["notFoundBody"] if error else c["rootBody"])}</p><nav aria-label="Language" class="language-choices">'
     for l in LANGS:

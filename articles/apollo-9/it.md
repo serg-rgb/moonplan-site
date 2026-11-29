@@ -2,10 +2,11 @@
 slug: apollo-9
 section: apollo
 title: Apollo 9: il modulo lunare Spider in orbita terrestre
-seoTitle: Apollo 9: modulo lunare Spider, Gumdrop e uscita nello spazio
-description: Marzo 1969. McDivitt, Scott e Schweickart collaudarono per dieci giorni il modulo lunare in orbita: separazione, rendez-vous, aggancio e uscita nello spazio.
+seoTitle: Apollo 9: il primo collaudo del modulo lunare
+description: Marzo 1969. McDivitt, Scott e Schweickart provarono il modulo lunare in orbita terrestre.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Il modulo lunare Spider di Apollo 9 con le gambe di atterraggio estese sullo sfondo della Terra, visto dal modulo di comando
 figures:

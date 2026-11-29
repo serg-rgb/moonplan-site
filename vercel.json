@@ -8,8 +8,22 @@
   "trailingSlash": true,
   "headers": [
     {
-      "source": "/assets/today/phases/(.*)",
+      "source": "/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "moonplan-site.vercel.app" }],
+      "destination": "https://moonplan.day/:path*",
+      "statusCode": 308
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/rebuild",
+      "schedule": "15 5 * * *"
     }
   ]
 }

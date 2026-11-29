@@ -2,10 +2,11 @@
 slug: apollo-12
 section: apollo
 title: Apollo 12: Blitzeinschläge beim Start und ein Treffen mit Surveyor
-seoTitle: Apollo 12: Blitze beim Start, Landung bei Surveyor 3, Besatzung und Flugchronik
-description: Die zweite bemannte Mondlandung, November 1969. Zwei Blitzeinschläge in der ersten Flugminute, eine punktgenaue Landung 600 Fuß vom unbemannten Surveyor 3 entfernt, zwei Ausstiege auf die Oberfläche und 34,35 kg Proben. Zeiten der Ereignisse nach NASA-Daten.
+seoTitle: Apollo 12: Blitz, dann Surveyor 3
+description: November 1969. Zwei Blitzeinschläge, eine Landung 180 m von Surveyor 3 entfernt und 34,35 kg Proben.
 author: Sergei Martynov
-updated: 2026-11-17
+published: 2026-11-17
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Charles Conrad neben der Raumsonde Surveyor 3, im Hintergrund die Mondfähre von Apollo 12
 figures:

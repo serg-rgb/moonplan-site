@@ -8,11 +8,12 @@ from figures import render as render_figure
 from news import format_date
 import reading
 from banner import banner, stylesheet as banner_css
-from render import LANGS, SECTIONS, cta, footer, head, header, tag
+from render import LANGS, SECTIONS, cta, footer, head, header, static, tag
+from schema import json_ld, person, publisher
 
 IMAGES = ('.webp', '.png', '.jpg', '.jpeg', '.svg')  # only these are published; data/.md/.txt/.csv stay in the source folder
 REQUIRED = ('slug', 'section', 'title', 'seoTitle', 'description', 'author', 'updated')
-LD = 'application/ld+json'
+LD = 'application/ld+json'  # kept so older checks that mention the constant still read; json_ld lives in schema.py
 
 def load(root):
     """All articles: list of dicts sorted by slug. Validates front matter; any problem is a build error."""
@@ -27,6 +28,7 @@ def load(root):
             if meta['slug'] != folder.name: raise ArticleError('slug differs from folder name')
             if meta['section'] not in SECTIONS: raise ArticleError(f'unknown section "{meta["section"]}"')
             date.fromisoformat(meta['updated'])
+            if meta.get('published'): date.fromisoformat(meta['published'])
             meta.setdefault('figures', []); meta.setdefault('sources', [])
             if meta.get('cover') and not (folder / meta['cover']).exists(): raise ArticleError('cover file not found')
             for f in meta['figures']:
@@ -98,7 +100,20 @@ def crumbs(c, cfg, lang, tail, sec):
     li = ''.join(f'<li><a href="{u}">{e(t)}</a></li>' if u else f'<li aria-current="page">{e(t)}</li>' for t, u in items)
     return f'<nav class="crumbs" aria-label="{e(c["breadcrumbLabel"], quote=True)}"><ol>{li}</ol></nav>', items
 
-def json_ld(data): return f'<script type="{LD}">' + json.dumps(data, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
+def dates_of(m):
+    """datePublished is `published` when set, otherwise `updated`. dateModified is always `updated`."""
+    return m.get('published') or m['updated'], m['updated']
+
+def also_block(c, cfg, lang, sec):
+    """Links that keep Apollo pages from being the only path through the site."""
+    base = cfg['base']
+    hubs = cfg.get('hubs', {})
+    links = [(c['today']['nav'], f'{base}/{lang}/today/'), (c['newsHub'], f'{base}/{lang}/news/')]
+    for s in ('moon', 'garden'):
+        if s != sec and lang in hubs.get(s, ()):
+            links.append((c[f'articleSection_{s}'], f'{base}/{lang}/{s}/'))
+    items = ''.join(f'<li><a href="{u}">{e(t)}</a></li>' for t, u in links)
+    return f'<nav class="article-also" aria-label="{e(c["articleAlso"], quote=True)}"><p class="eyebrow">{e(c["articleAlso"])}</p><ul>{items}</ul></nav>'
 
 def cover(a, cfg):
     m, f = a['meta'], a['folder']
@@ -120,27 +135,29 @@ def article_page(a, cfg, c, langs_here):
     nav, items = crumbs(c, cfg, lang, m['title'], sec)
     og = (f'{cfg["url"]}/assets/articles/{slug}/og.png' if (a['folder'] / 'og.png').exists() else None)
     img = og or f'{cfg["url"]}/assets/og-image.png'
+    published, modified = dates_of(m)
     ld = json_ld({'@context': 'https://schema.org', '@graph': [
-        {'@type': 'Article', 'headline': m['title'], 'description': m['description'], 'datePublished': m['updated'],
-         'dateModified': m['updated'], 'author': {'@type': 'Person', 'name': m['author']},
-         'publisher': {'@type': 'Organization', 'name': 'Aurelia Labs LLC'}, 'inLanguage': tag(lang),
+        {'@type': 'Article', 'headline': m['title'], 'description': m['description'], 'datePublished': published,
+         'dateModified': modified, 'author': person(cfg, lang, m['author']),
+         'publisher': publisher(cfg), 'inLanguage': tag(lang),
          'mainEntityOfPage': url, 'image': img},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'name': t, **({'item': u if u.startswith('http') else cfg['url'] + u[len(base):]} if u else {})}
             for i, (t, u) in enumerate(items)]}]})
     top = head(lang, c, cfg, page_of(slug, sec), title=m['seoTitle'], description=m['description'], noindex=cfg['noindex'],
                alts=alt_links(cfg, [(l, url_of(cfg, l, slug, sec)) for l in langs_here]), og='article', image=img)
-    top = top.replace('</head>', f'<link rel="stylesheet" href="{base}/assets/article.css">{banner_css(cfg)}{ld}</head>', 1)
+    top = top.replace('</head>', f'<link rel="stylesheet" href="{static(cfg, "/assets/article.css")}">{banner_css(cfg)}{ld}</head>', 1)
     switch = {l: page_of(slug, sec) for l in langs_here}
     toc = ''.join(f'<li><a href="#{i}">{inline_text(t)}</a></li>' for i, t in heads)
     src = ''.join(source_item(s) for s in m['sources'])
     return (top + header(lang, c, cfg, switch) + f'<main id="main" class="article-page wrap">{nav}<article class="article">'
         f'<header class="article-head"><p class="eyebrow">{e(c[f"articleSection_{sec}"])}</p><h1>{e(m["title"])}</h1>'
-        f'<p class="article-byline"><span>{e(c["articleAuthor"])}</span> {e(m["author"])}</p>'
+        f'<p class="article-byline"><span>{e(c["articleAuthor"])}</span> <a href="{base}/{lang}/author/">{__import__("author").avatar(cfg)}{e(m["author"])}</a></p>'
         f'<p class="article-meta">{e(c["articleUpdated"])} <time datetime="{m["updated"]}">{e(format_date(m["updated"], lang))}</time> · {minutes} {e(c["articleMinutes"])}</p></header>'
         f'{cover(a, cfg)}<nav class="toc" aria-label="{e(c["articleContents"], quote=True)}"><p class="eyebrow">{e(c["articleContents"])}</p><ol>{toc}</ol></nav>'
         f'<div class="article-body">{html}</div>'
         + (f'<section class="article-sources"><h2 id="sources">{e(c["articleSources"])}</h2><ol>{src}</ol></section>' if src else '')
+        + also_block(c, cfg, lang, sec)
         + f'</article>{banner(c, cfg, lang, sec)}'
         f'<p class="article-more"><span>{e(c["articleRead"])}</span><a href="{base}/{lang}/{sec}/">{e(sk(c, "articleBack", sec))} →</a></p></main>'
         + footer(lang, c, cfg, switch))
@@ -152,15 +169,28 @@ def source_item(s):  # "text: https://url" -> link; a line without a URL is plai
 def inline_text(t): return e(t.replace('**', ''))
 
 def hub_page(lang, arts, cfg, c, hub_langs, sec):
-    base = cfg['base']; url = url_of(cfg, lang, None, sec); nav, _ = crumbs(c, cfg, lang, None, sec)
-    name, intro = c[f'articleSection_{sec}'], sk(c, 'articleHubIntro', sec)
+    base = cfg['base']; url = url_of(cfg, lang, None, sec); nav, items = crumbs(c, cfg, lang, None, sec)
+    name, intro = c.get(f'articleHubH1_{sec}', c.get('articleHubH1', c[f'articleSection_{sec}'])), sk(c, 'articleHubIntro', sec)
+    listed = sorted(arts, key=lambda a: (a['meta']['updated'], a['slug']), reverse=True)
+    ld = json_ld({'@context': 'https://schema.org', '@graph': [
+        {'@type': 'CollectionPage', 'name': name, 'description': intro, 'url': url, 'inLanguage': tag(lang),
+         'isPartOf': {'@id': cfg['url'] + '/#website'},
+         'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(listed), 'itemListElement': [
+             {'@type': 'ListItem', 'position': i + 1, 'name': a['meta']['title'], 'url': url_of(cfg, lang, a['slug'], sec)}
+             for i, a in enumerate(listed)]}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': t, **({'item': u if u.startswith('http') else cfg['url'] + u[len(base):]} if u else {})}
+            for i, (t, u) in enumerate(items)]}]})
     top = head(lang, c, cfg, page_of(None, sec), title=f'{name} · Moonplan', description=intro, noindex=cfg['noindex'],
                alts=alt_links(cfg, [(l, url_of(cfg, l, None, sec)) for l in hub_langs]))
-    top = top.replace('</head>', f'<link rel="stylesheet" href="{base}/assets/article.css">{reading.stylesheet(cfg)}{banner_css(cfg)}</head>', 1)
+    garden_note = ''
+    if sec == 'garden':
+        garden_note = (f'<p class="intro">{e(c["almanacNote"])} <a href="https://lunarplantingcalendar.com/" rel="noopener">{e(c["almanacName"])}</a>.</p>')
+    top = top.replace('</head>', f'<link rel="stylesheet" href="{static(cfg, "/assets/article.css")}">{reading.stylesheet(cfg)}{banner_css(cfg)}{ld}</head>', 1)
     switch = {l: page_of(None, sec) for l in hub_langs}
     cards = reading.cards_list(arts, lang, cfg, c, 'h2')
-    return (top + header(lang, c, cfg, switch) + f'<main id="main" class="article-page wrap">{nav}<header class="article-head"><p class="eyebrow">Moonplan</p>'
-            f'<h1>{e(name)}</h1><p class="intro">{e(intro)}</p></header>{cards}{banner(c, cfg, lang, sec)}</main>' + footer(lang, c, cfg, switch))
+    return (top + header(lang, c, cfg, switch) + f'<main id="main" class="article-page wrap">{nav}<header class="article-head"><p class="eyebrow">{e(c[f"articleSection_{sec}"])}</p>'
+            f'<h1>{e(name)}</h1><p class="intro">{e(intro)}</p>{garden_note}</header>{cards}{banner(c, cfg, lang, sec)}</main>' + footer(lang, c, cfg, switch))
 
 def published(img, folder):
     """Photo originals (jpg/png with a -1600.webp next to them) stay in the repo; only derivatives are published."""
@@ -183,11 +213,11 @@ def build(root, out, cfg, contents):
             mine = [a for a in arts if a['lang'] == lang and a['meta']['section'] == sec]
             (out / lang / sec).mkdir(parents=True, exist_ok=True)
             (out / lang / sec / 'index.html').write_text(hub_page(lang, mine, cfg, contents[lang], langs, sec), encoding='utf-8')
-            urls.append(url_of(cfg, lang, None, sec))
+            urls.append((url_of(cfg, lang, None, sec), max(a['meta']['updated'] for a in mine)))
             for a in mine:
                 here = [x['lang'] for x in arts if x['slug'] == a['slug']]
                 (out / lang / sec / f'{a["slug"]}.html').write_text(article_page(a, cfg, contents[lang], here), encoding='utf-8')
-                urls.append(url_of(cfg, lang, a['slug'], sec))
+                urls.append((url_of(cfg, lang, a['slug'], sec), a['meta']['updated']))
     return urls
 
 def hubs(root, languages):

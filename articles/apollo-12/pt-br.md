@@ -2,10 +2,11 @@
 slug: apollo-12
 section: apollo
 title: Apollo 12: raios na decolagem e o encontro com o Surveyor
-seoTitle: Apollo 12: raios no lançamento, pouso junto ao Surveyor 3, tripulação e cronologia do voo
-description: O segundo pouso lunar tripulado, em novembro de 1969. Dois raios no primeiro minuto de voo, um pouso preciso a 600 pés da sonda automática Surveyor 3, duas saídas à superfície e 34,35 kg de amostras. Horários dos eventos segundo dados da NASA.
+seoTitle: Apollo 12: um raio e depois a Surveyor 3
+description: Novembro de 1969. Dois raios, um pouso a 180 m da Surveyor 3 e 34,35 kg de amostras.
 author: Sergei Martynov
-updated: 2026-11-17
+published: 2026-11-17
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Charles Conrad ao lado da sonda Surveyor 3, com o módulo lunar da Apollo 12 ao fundo
 figures:

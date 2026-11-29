@@ -5,7 +5,8 @@ title: Calendario lunare per il giardino e l'orto: tradizione e scienza
 seoTitle: Calendario lunare per l'orto 2027: tradizione e scienza
 description: Piantare a Luna crescente ciò che si raccoglie sopra terra e le radici a calante? Fasi lunari della primavera 2027 e cosa dicono gli studi.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Un orto di notte sotto una giovane falce di Luna: aiuole di lattuga, carote e barbabietole, fagioli su un sostegno, un annaffiatoio sul vialetto
 figures:
@@ -70,3 +71,7 @@ Le date delle ultime gelate sono diverse da zona a zona, e le tengono i servizi 
 ## Il calendario lunare in Moonplan
 
 Il planner Moonplan mostra quali giorni sono tradizionalmente ritenuti adatti ai lavori in giardino e spiega il motivo di ogni data. È una tradizione culturale, non un effetto scientifico, e l'app la presenta così. Moonplan calcola sul vostro dispositivo le fasi lunari e i loro orari per la città che scegliete.
+
+## Dove stanno le tabelle di semina
+
+Le date qui sopra sono i confini delle fasi, da mettere accanto alla propria stagione. Questo sito non pubblica un calendario coltura per coltura. Quelle tabelle sono su [Lunar Planting Calendar](https://lunarplantingcalendar.com/).

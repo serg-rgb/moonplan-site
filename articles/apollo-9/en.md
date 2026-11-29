@@ -2,10 +2,11 @@
 slug: apollo-9
 section: apollo
 title: Apollo 9: the Spider lunar module in Earth orbit
-seoTitle: Apollo 9: first lunar module flight, Spider and Gumdrop, a spacewalk
+seoTitle: Apollo 9: the first lunar module test
 description: March 1969. McDivitt, Scott and Schweickart spent ten days testing the lunar module in Earth orbit: undocking, rendezvous, docking and a spacewalk.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: The Apollo 9 lunar module Spider with its landing legs extended against the background of Earth, seen from the command module
 figures:

@@ -5,7 +5,8 @@ title: Lunar calendar for the garden: tradition and science
 seoTitle: Moon gardening calendar 2027: waxing, waning Moon and the science
 description: Plant above-ground crops on the waxing Moon and roots on the waning one? Moon phase dates for spring 2027, what research says and what really sets sowing time.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: A vegetable garden at night under a young crescent Moon: beds of lettuce, carrots and beets, beans on a support, a watering can on the path
 figures:
@@ -70,3 +71,7 @@ Dates of the last frost differ from place to place, and local weather services k
 ## The lunar calendar in Moonplan
 
 The Moonplan planner shows which days are traditionally considered suitable for garden work and explains the reason for each date. This is a cultural tradition, not a scientific effect, and the app presents it that way. Moonplan calculates the Moon's phases and their times on your device, for the city you choose.
+
+## Where the sowing tables are
+
+The dates above are phase boundaries, so you can set them next to your own season. This site does not publish a crop-by-crop sowing calendar. Those tables are on [Lunar Planting Calendar](https://lunarplantingcalendar.com/).

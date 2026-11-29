@@ -21,5 +21,7 @@
 .today-next .utc{display:block;font-size:12px;line-height:16px;color:var(--faint);text-align:right}
 .today-note{margin-top:16px;font-size:15px;line-height:24px;color:var(--faint)}
 .today-data{min-width:0}
+.today-snapshot{max-width:960px;margin-top:56px}.today-snapshot h2{margin-top:0}.today-snapshot .today-phase{margin-top:16px;font-size:28px;line-height:36px;color:var(--text)}
+.today-snapshot .today-facts{margin-top:16px}
 @media(max-width:860px){.today-live{grid-template-columns:minmax(0,1fr);gap:24px}.today-moon{max-width:520px}}
 @media(max-width:400px){.today-facts{grid-template-columns:minmax(0,1fr)}.today-phase{font-size:24px;line-height:32px}}

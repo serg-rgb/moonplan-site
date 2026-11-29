@@ -4,7 +4,9 @@ from html import escape as e
 
 KINDS = ('apollo', 'luna', 'china', 'new', 'moon', 'today', 'home', 'general')
 
-def stylesheet(cfg): return f'<link rel="stylesheet" href="{cfg["base"]}/assets/banner.css">'
+def stylesheet(cfg):
+    from render import static
+    return f'<link rel="stylesheet" href="{static(cfg, "/assets/banner.css")}">'
 
 def banner(c, cfg, lang, kind):
     from render import cta  # late import: render imports pages that import this module

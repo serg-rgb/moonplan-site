@@ -2,10 +2,11 @@
 slug: apollo-1
 section: apollo
 title: Apollo 1: el incendio en el Complejo de Lanzamiento 34
-seoTitle: Apollo 1: tripulación, incendio del 27 de enero de 1967 y cambios
+seoTitle: Apollo 1: el incendio del 27 de enero de 1967
 description: El 27 de enero de 1967 murieron Grissom, White y Chaffee en una prueba en tierra. Cómo ocurrió, qué determinó la comisión y qué cambió en la nave.
 author: Sergei Martynov
-updated: 2026-11-18
+published: 2026-11-18
+updated: 2026-11-29
 cover: cover.webp
 coverAlt: Virgil Grissom, Edward White y Roger Chaffee frente al Complejo de Lanzamiento 34, enero de 1967
 figures:
