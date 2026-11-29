@@ -1,7 +1,7 @@
 """/{lang}/author/ — the byline used on the articles. The portrait is the owner's photograph.
 The biography uses only facts from his GetCookMatch about pages, plus his role on Moonplan."""
 from html import escape as e
-from schema import json_ld, person, publisher
+from schema import PORTRAIT_STEM, json_ld, person, publisher
 from render import footer, head, header, static
 from banner import stylesheet as banner_css, banner
 
@@ -14,19 +14,19 @@ def portrait(cfg, name):
     """Above-the-fold 4:5 portrait. Not lazy: it is the first thing on the author page."""
     sizes = '(max-width: 700px) 96px, 220px'
     alt = e(name, quote=True)
-    jpeg = _sources(cfg, 'sergei-martynov', (400, 800), 'image/jpeg')
+    jpeg = _sources(cfg, PORTRAIT_STEM, (400, 800), 'image/jpeg')
     return (
         f'<picture>'
-        f'<source type="image/avif" srcset="{_sources(cfg, "sergei-martynov", (400, 800), "image/avif")}" sizes="{sizes}">'
-        f'<source type="image/webp" srcset="{_sources(cfg, "sergei-martynov", (400, 800), "image/webp")}" sizes="{sizes}">'
-        f'<img src="{cfg["base"]}/assets/author/sergei-martynov-800.jpg" srcset="{jpeg}" sizes="{sizes}" '
+        f'<source type="image/avif" srcset="{_sources(cfg, PORTRAIT_STEM, (400, 800), "image/avif")}" sizes="{sizes}">'
+        f'<source type="image/webp" srcset="{_sources(cfg, PORTRAIT_STEM, (400, 800), "image/webp")}" sizes="{sizes}">'
+        f'<img src="{cfg["base"]}/assets/author/{PORTRAIT_STEM}-800.jpg" srcset="{jpeg}" sizes="{sizes}" '
         f'width="800" height="1000" alt="{alt}" decoding="async" fetchpriority="high">'
         f'</picture>'
     )
 
 def avatar(cfg):
     """40px byline mark. The name sits next to it, so the image is not given a second alt."""
-    base = f'{cfg["base"]}/assets/author/sergei-martynov-sq'
+    base = f'{cfg["base"]}/assets/author/{PORTRAIT_STEM}-sq'
     return (
         f'<picture>'
         f'<source type="image/avif" srcset="{base}-96.avif 1x, {base}-192.avif 2x">'

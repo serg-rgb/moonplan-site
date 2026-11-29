@@ -79,7 +79,7 @@ The author page is `/{lang}/author/`. The portrait is the owner's photograph (`a
 
 `sitemap.xml` is an index. Child sitemaps (`sitemap-pages.xml`, `sitemap-articles.xml`, `sitemap-news.xml`, `sitemap-today.xml`) carry `lastmod`. `robots.txt` points at the index. A daily Vercel cron calls `/api/rebuild`, which POSTs `DEPLOY_HOOK_URL` if that variable is set, so the UTC table on Moon today stays current. Yandex Webmaster is a separate account step: submit `https://moonplan.day/sitemap.xml` there.
 
-Fonts in `assets/fonts/*.woff2` are subset WOFF2 of the OFL Unbounded and Manrope sources (the `.ttf` files stay in the repo and are not copied into `dist`). `Cache-Control` for `/assets/` is set in `vercel.json`. Moonplan does not publish sowing calendars; those stay on https://lunarplantingcalendar.com/ .
+Fonts in `assets/fonts/*.woff2` are subset WOFF2 of the OFL Unbounded and Manrope sources (the `.ttf` files stay in the repo and are not copied into `dist`). `Cache-Control` for `/assets/` is `public, max-age=31536000, immutable` in `vercel.json`. Because that cache never rechecks a URL, replacing an image means a new filename (a version such as `sergei-martynov-v2`, or a content hash) and updating every reference. Reusing the old name leaves browsers and the CDN on the previous file for a year. The author portrait stem is `PORTRAIT_STEM` in `scripts/schema.py`. Moonplan does not publish sowing calendars; those stay on https://lunarplantingcalendar.com/ .
 
 ## Articles
 
