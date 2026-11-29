@@ -28,11 +28,15 @@ def publisher(cfg):
         org['sameAs'] = [cfg['appStoreUrl']]
     return org
 
+# /assets/ is cached for a year and marked immutable. A new crop of this portrait
+# must use a new stem, or browsers and the CDN keep the previous file.
+PORTRAIT_STEM = 'sergei-martynov-v2'
+
 def author_image(cfg):
     """The published portrait. JPEG URL: crawlers that only fetch one image get a file they can read."""
     return {
         '@type': 'ImageObject',
-        'url': cfg['url'] + '/assets/author/sergei-martynov-800.jpg',
+        'url': cfg['url'] + f'/assets/author/{PORTRAIT_STEM}-800.jpg',
         'width': 800,
         'height': 1000,
     }
