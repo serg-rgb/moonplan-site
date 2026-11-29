@@ -37,8 +37,20 @@ def author_image(cfg):
         'height': 1000,
     }
 
+# About pages the author publishes. Same list on every language version of this site.
+AUTHOR_SAME_AS = (
+    'https://getcookmatch.com/about',
+    'https://getcookmatch.com/ru/about',
+)
+
 def person(cfg, lang, name):
-    return {'@type': 'Person', 'name': name, 'url': f'{cfg["url"]}/{lang}/author/', 'image': author_image(cfg)}
+    return {
+        '@type': 'Person',
+        'name': name,
+        'url': f'{cfg["url"]}/{lang}/author/',
+        'image': author_image(cfg),
+        'sameAs': list(AUTHOR_SAME_AS),
+    }
 
 def home_graph(lang, c, cfg):
     """SoftwareApplication + MobileApplication, Organization and WebSite for a language home page."""

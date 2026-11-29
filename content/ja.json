@@ -119,16 +119,14 @@
   "authorPage": {
     "crumb": "著者",
     "seoTitle": "Sergei Martynov · Moonplanの著者",
-    "description": "Sergei Martynovは、Aurelia Labs LLCのiPhone向け月暦アプリMoonplanの記事を書いています。",
+    "description": "料理の著者でGetCookMatchの創設者であるSergei Martynovは、Moonplanアプリを作り、このサイトの記事を編集しています。",
     "h1": "Sergei Martynov",
-    "role": "Moonplanの記事の著者。サイトの発行はAurelia Labs LLCです。",
+    "role": "料理の著者、GetCookMatchの創設者。",
     "body": [
-      "このサイトの記事はこの名前で出しています。各記事に出典を書いています。庭仕事に触れるページでは、月の習慣として説明し、公表された研究が何を述べているかを分けて書きます。"
+      "Sergei Martynovは、料理本の著者Vladimir Lvovich Martynovの息子です。AmazonではCulinary Magic: The World's Best Home Cooking RecipesとKETO DIET: Best Recipes for Health and Weight Lossを出しています。GetCookMatchとこのサイトの発行はAurelia Labs LLCです。",
+      "Moonplanアプリを作り、moonplan.dayの記事を編集しています。記事は、本文が挙げる天文学と科学の出典に基づいて調べています。"
     ],
-    "bioHeading": "略歴",
-    "bioTodo": "TODO（サイトの所有者）: この段落を、この言語の実際の略歴に差し替えてください。月、庭、またはMoonplanアプリに関する実体験が入ります。肩書き、学位、受賞、個人の物語を作らないでください。",
-    "photoHeading": "写真",
-    "photoTodo": "TODO（サイトの所有者）: 公開してよい実在の写真がある場合だけ追加してください。生成画像やストックの肖像は使わないでください。"
+    "bioHeading": "略歴"
   },
   "today": {
     "nav": "今日の月",

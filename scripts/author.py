@@ -1,7 +1,7 @@
 """/{lang}/author/ — the byline used on the articles. The portrait is the owner's photograph.
-The biography is still a TODO: do not invent one."""
+The biography uses only facts from his GetCookMatch about pages, plus his role on Moonplan."""
 from html import escape as e
-from schema import author_image, json_ld, publisher
+from schema import json_ld, person, publisher
 from render import footer, head, header, static
 from banner import stylesheet as banner_css, banner
 
@@ -47,9 +47,9 @@ def build(root, out, cfg, contents):
                   f'<li><a href="{base}/{lang}/">{e(c["breadcrumbHome"])}</a></li>'
                   f'<li aria-current="page">{e(a["crumb"])}</li></ol></nav>')
         paras = ''.join(f'<p>{e(p)}</p>' for p in a['body'])
-        # Biography stays a TODO until the owner sends the text. The portrait is real and is not described as a placeholder.
-        todo = f'<section class="author-todo" id="biography"><h2>{e(a["bioHeading"])}</h2><p>{e(a["bioTodo"])}</p></section>'
-        person_ld = {'@type': 'Person', 'name': a['h1'], 'url': url, 'description': a['role'], 'image': author_image(cfg)}
+        bio = f'<section id="biography"><h2>{e(a["bioHeading"])}</h2>{paras}</section>'
+        person_ld = person(cfg, lang, a['h1'])
+        person_ld['description'] = a['role']
         ld = json_ld({'@context': 'https://schema.org', '@graph': [
             {'@type': 'ProfilePage', 'url': url, 'inLanguage': 'pt-BR' if lang == 'pt-br' else lang,
              'mainEntity': person_ld},
@@ -63,7 +63,7 @@ def build(root, out, cfg, contents):
         body = (f'<main id="main" class="article-page wrap">{crumbs}<header class="article-head author-hero">'
                 f'<figure class="author-portrait">{portrait(cfg, a["h1"])}</figure><div>'
                 f'<p class="eyebrow">{e(a["crumb"])}</p><h1>{e(a["h1"])}</h1><p class="intro">{e(a["role"])}</p></div></header>'
-                f'<div class="article-body">{paras}{todo}</div>'
+                f'<div class="article-body">{bio}</div>'
                 f'{banner(c, cfg, lang, "general")}</main>')
         (out / lang / 'author').mkdir(parents=True, exist_ok=True)
         (out / lang / 'author' / 'index.html').write_text(top + header(lang, c, cfg, page) + body + footer(lang, c, cfg, page), encoding='utf-8')

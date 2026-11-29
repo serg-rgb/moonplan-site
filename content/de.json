@@ -119,16 +119,14 @@
   "authorPage": {
     "crumb": "Autor",
     "seoTitle": "Sergei Martynov · Autor bei Moonplan",
-    "description": "Sergei Martynov schreibt die Artikel auf Moonplan, dem Mondkalender für das iPhone von Aurelia Labs LLC.",
+    "description": "Sergei Martynov, kulinarischer Autor und Gründer von GetCookMatch, hat die App Moonplan geschaffen und redigiert die Artikel dieser Website.",
     "h1": "Sergei Martynov",
-    "role": "Autor der Artikel auf Moonplan. Die Website erscheint bei Aurelia Labs LLC.",
+    "role": "Kulinarischer Autor und Gründer von GetCookMatch.",
     "body": [
-      "Unter diesem Namen erscheinen die Artikel auf dieser Website. Jeder Artikel nennt seine Quellen. Wo es um den Garten geht, ist die Mondpraxis als Tradition beschrieben, und daneben steht, was veröffentlichte Forschung dazu sagt."
+      "Sergei Martynov ist der Sohn des Kochbuchautors Vladimir Lvovich Martynov. Bei Amazon sind seine Bücher Culinary Magic: The World's Best Home Cooking Recipes und KETO DIET: Best Recipes for Health and Weight Loss erschienen. Aurelia Labs LLC gibt GetCookMatch und diese Website heraus.",
+      "Er hat die App Moonplan geschaffen und redigiert die Artikel auf moonplan.day. Die Artikel stützen sich auf die astronomischen und wissenschaftlichen Quellen, die sie nennen."
     ],
-    "bioHeading": "Biografie",
-    "bioTodo": "TODO (Betreiber der Website): ersetzen Sie diesen Absatz durch eine echte Biografie in dieser Sprache. Echte Erfahrung mit dem Mond, dem Garten oder der App Moonplan gehört hierher. Erfinden Sie keine Titel, Abschlüsse, Preise oder eine Lebensgeschichte.",
-    "photoHeading": "Foto",
-    "photoTodo": "TODO (Betreiber der Website): fügen Sie ein echtes Foto nur hinzu, wenn Sie es veröffentlichen wollen. Kein generiertes oder gekauftes Porträt."
+    "bioHeading": "Biografie"
   },
   "today": {
     "nav": "Mond heute",
