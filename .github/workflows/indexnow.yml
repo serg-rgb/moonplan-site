@@ -1,0 +1,133 @@
+# Production is a Vercel build of main (`python3 build.py` → dist). Vercel
+# reports that result as a GitHub commit status with context "Vercel". It does
+# not create a GitHub deployment. The only GitHub deployments in this repo are
+# the manual Pages preview (environment github-pages, noindex), so a
+# deployment_status hook would miss production and could ping the preview.
+# This workflow runs on the Vercel status and submits URLs only when that
+# status belongs to the commit currently at origin/main, after the deploy is
+# already successful. Preview statuses exit without posting.
+
+name: IndexNow
+
+on:
+  status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Submit every sitemap URL instead of the lastmod diff
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.state == 'success' &&
+       github.event.context == 'Vercel' &&
+       github.event.description == 'Deployment has completed')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Only the commit at origin/main is a production deploy
+        id: gate
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ github.ref }}" != "refs/heads/main" ]; then
+              echo "IndexNow dispatch runs from main only."
+              echo "prod=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "prod=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --no-tags origin main
+          tip=$(git rev-parse origin/main)
+          echo "status sha ${{ github.event.sha }}"
+          echo "origin/main ${tip}"
+          if [ "${{ github.event.sha }}" = "$tip" ]; then
+            echo "prod=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prod=false" >> "$GITHUB_OUTPUT"
+            echo "Not the current production commit. Not submitting."
+          fi
+
+      - name: Find the previous deploy snapshot
+        id: prev
+        if: steps.gate.outputs.prod == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run_id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=indexnow-sitemap&per_page=50" \
+            --jq '[.artifacts[] | select(.expired == false and .name == "indexnow-sitemap")] | sort_by(.created_at) | last | .workflow_run.id // empty')
+          echo "run_id=${run_id}" >> "$GITHUB_OUTPUT"
+          if [ -z "$run_id" ]; then
+            echo "No previous sitemap snapshot."
+          else
+            echo "Previous snapshot is from workflow run ${run_id}."
+          fi
+
+      - name: Download the previous sitemap
+        if: steps.gate.outputs.prod == 'true' && steps.prev.outputs.run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: indexnow-sitemap
+          run-id: ${{ steps.prev.outputs.run_id }}
+          path: previous
+          github-token: ${{ github.token }}
+
+      - name: Locate the previous sitemap.xml
+        id: snapshot
+        if: steps.gate.outputs.prod == 'true' && steps.prev.outputs.run_id != ''
+        run: |
+          set -euo pipefail
+          found=$(find previous -name sitemap.xml -print -quit)
+          if [ -z "$found" ]; then
+            echo "Previous artifact has no sitemap.xml" >&2
+            exit 1
+          fi
+          echo "dir=$(dirname "$found")" >> "$GITHUB_OUTPUT"
+
+      - name: Submit changed URLs to IndexNow
+        if: steps.gate.outputs.prod == 'true'
+        env:
+          ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.all && 'true' || 'false' }}
+          PREV: ${{ steps.snapshot.outputs.dir }}
+        run: |
+          set -euo pipefail
+          args=(
+            --sitemap https://moonplan.day/sitemap.xml
+            --save-dir "${RUNNER_TEMP}/indexnow-sitemap"
+            --confirm-live
+          )
+          if [ "$ALL" = "true" ]; then
+            args+=(--all)
+          elif [ -n "$PREV" ]; then
+            args+=(--previous "$PREV")
+          else
+            echo "No previous deploy snapshot; submitting every sitemap URL."
+            args+=(--all)
+          fi
+          python3 tools/indexnow_ping.py "${args[@]}"
+
+      - name: Save this deploy's sitemap for the next diff
+        if: steps.gate.outputs.prod == 'true' && success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-sitemap
+          path: ${{ runner.temp }}/indexnow-sitemap
+          retention-days: 90
+          if-no-files-found: error

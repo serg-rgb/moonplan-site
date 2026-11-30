@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -22,6 +23,9 @@ parser.add_argument('--url', help='Public origin and optional project path, with
 parser.add_argument('--preview',action='store_true',help='Add noindex and exclude preview from sitemap')
 parser.add_argument('--output',default='dist')
 args=parser.parse_args()
+# Public IndexNow key: <32 lowercase hex chars>.txt, and that line is the whole file.
+keys=[p for p in sorted(ROOT.glob('*.txt')) if re.fullmatch(r'[0-9a-f]{32}', p.stem) and p.read_text(encoding='utf-8').strip()==p.stem]
+if len(keys)!=1: parser.error('expected exactly one IndexNow key file named <32 lowercase hex chars>.txt at the project root')
 cfg=json.loads((ROOT/'site.json').read_text())
 cfg['url']=(args.url or cfg['url']).rstrip('/')
 parsed=urlsplit(cfg['url'])
@@ -69,10 +73,40 @@ c=contents['en']
 (out/'index.html').write_text(root_page(c,cfg))
 (out/'404.html').write_text(root_page(c,cfg,error=True))
 (out/'robots.txt').write_text('User-agent: *\nAllow: /\n'+('' if args.preview else f'Sitemap: {cfg["url"]}/sitemap.xml\n'))
+# Published at https://<host>/<key>.txt. Search engines read this file to accept the ping.
+shutil.copyfile(keys[0], out/keys[0].name)
+
+# Same markup scripts/render.py, articles.py and news.py emit in <head>.
+ALT=re.compile(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">')
+
+def page_file(url):
+    path=urlsplit(url).path
+    base=cfg['base']
+    if base:
+        if path==base or path==base+'/': path='/'
+        elif path.startswith(base+'/'): path=path[len(base):]
+        else: raise SystemExit(f'sitemap URL is outside the site base: {url}')
+    rel=path.strip('/')
+    dest=out/'index.html' if rel=='' else out/rel
+    if path.endswith('/') or dest.is_dir():
+        dest=(out/rel/'index.html') if rel else out/'index.html'
+    return dest
 
 def urlset(entries):
-    body=''.join(f'<url><loc>{escape(u)}</loc><lastmod>{lm}</lastmod></url>' for u,lm in entries)
-    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+body+'</urlset>\n'
+    parts=[]
+    for u,lm in entries:
+        page=page_file(u)
+        if not page.is_file(): raise SystemExit(f'sitemap URL has no page: {u} ({page})')
+        head=page.read_text(encoding='utf-8').split('</head>',1)[0]
+        alts=ALT.findall(head)
+        if not alts: raise SystemExit(f'sitemap URL has no hreflang alternates: {u}')
+        if u not in [href for _,href in alts]: raise SystemExit(f'sitemap URL is missing from its hreflang set: {u}')
+        links=''.join(f'<xhtml:link rel="alternate" hreflang="{escape(h)}" href="{escape(href)}"/>' for h,href in alts)
+        parts.append(f'<url><loc>{escape(u)}</loc><lastmod>{lm}</lastmod>{links}</url>')
+    body=''.join(parts)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+            +body+'</urlset>\n')
 
 groups=[('sitemap-pages.xml',pages),('sitemap-articles.xml',article_urls),('sitemap-news.xml',news_urls),('sitemap-today.xml',today_urls)]
 if args.preview:
@@ -90,3 +124,4 @@ if not cfg['base'] and not args.preview:
     (out/'CNAME').write_text(parsed.hostname+'\n')
 print(f'Built {len(list(out.rglob("*.html")))} pages → {out}')
 print(f'URL: {cfg["url"]}; indexing: {not args.preview}')
+print(f'IndexNow: /{keys[0].name}')
