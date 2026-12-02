@@ -17,6 +17,7 @@ import articles
 import author
 import news
 import today
+import feed
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--url', help='Public origin and optional project path, without trailing slash')
@@ -69,6 +70,7 @@ pages.extend(author.build(ROOT,out,cfg,contents))
 article_urls=articles.build(ROOT,out,cfg,contents)
 news_urls=news.build(ROOT,out,cfg,contents)
 today_urls=today.build(ROOT,out,cfg,contents)
+feed.build(ROOT,out,cfg)
 c=contents['en']
 (out/'index.html').write_text(root_page(c,cfg))
 (out/'404.html').write_text(root_page(c,cfg,error=True))
